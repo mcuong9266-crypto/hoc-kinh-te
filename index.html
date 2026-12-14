@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinh tế học bỏ túi</title>
+<meta name="claude:search" content="Ứng dụng học kinh tế phổ thông, dễ hiểu trên điện thoại bằng tiếng Việt, gồm 18 bài về giá cả, tiền lương, tiết kiệm, trả góp, ngân hàng và tỷ giá. Mỗi bài có ví dụ đời thường, biểu đồ tương tác kéo thả và câu hỏi kiểm tra. Có thẻ ôn tập, bài kiểm tra tổng hợp và từ điển thuật ngữ, giao diện xanh da trời và trắng giống một app học tập.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a8fdc">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kinh tế">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: friendly, bright, clear
+   IDEA a pocket textbook where every page carries a working chart, a market drawn on the sky
+   PICTURE hero: demand and supply crossing on a sky-blue field, the equilibrium coin pulsing; inside lessons the live widget is the picture
+   COLOUR AND TYPE white ground, sky blue dominant, pale sky tints, coral accent, deep navy ink; Be Vietnam Pro 800 + Be Vietnam Pro
+   LAYOUT one app column up to 760px: top bar, hero band, chapters; bottom tab bar; lessons open full-screen as step cards */
+:root{color-scheme:light;--bg:#fff;--ink:#0b2540;--mute:#4d6580;--sky:#0a8fdc;--skyd:#0670b3;--tint:#eaf6ff;--tint2:#d3ebfc;--line:#d3e7f6;--card:#fff;--hero:#0a8fdc;--hero2:#4cc0f8;--acc:#ef5a2a;--acct:#ffe8de;--good:#0c9467;--goodt:#dcf5eb;--bad:#d23b3b;--badt:#fde3e3;--wg:#f2f9ff;--shadow:0 1px 2px rgba(10,60,110,.06),0 6px 18px rgba(10,80,150,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#061829;--ink:#e6f3ff;--mute:#9db9d3;--sky:#3bb4ff;--skyd:#8fd3ff;--tint:#0b2740;--tint2:#14385b;--line:#1b3b5c;--card:#0a2137;--hero:#0a3a62;--hero2:#0f5a8f;--acc:#ff7d52;--acct:#3a2018;--good:#3fd6a0;--goodt:#0d3328;--bad:#ff7070;--badt:#3a1717;--wg:#0a2238;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#061829;--ink:#e6f3ff;--mute:#9db9d3;--sky:#3bb4ff;--skyd:#8fd3ff;--tint:#0b2740;--tint2:#14385b;--line:#1b3b5c;--card:#0a2137;--hero:#0a3a62;--hero2:#0f5a8f;--acc:#ff7d52;--acct:#3a2018;--good:#3fd6a0;--goodt:#0d3328;--bad:#ff7070;--badt:#3a1717;--wg:#0a2238;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.in{max-width:760px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:10px;height:56px}
+.logo{width:32px;height:32px;flex:none}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;flex:1}
+.inst{border:0;background:var(--sky)!important;color:#fff!important;min-height:36px}
+.pill{background:var(--tint);color:var(--skyd);font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;white-space:nowrap}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.hero{background:linear-gradient(165deg,var(--hero),var(--hero2));color:#fff}
+.hero .in{display:grid;gap:4px;padding-top:26px;padding-bottom:26px}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.hero p{margin:8px 0 0;font-size:16px;opacity:.92;max-width:34em}
+.heroart{width:100%;height:auto;max-height:240px;display:block;margin:8px 0 4px}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+@keyframes pl{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}}
+.herorow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ring{width:58px;height:58px;flex:none}
+.hstat{flex:1;font-size:15px;line-height:1.35}
+.hstat b{display:block;font-size:20px}
+.cta{background:#fff;color:#0a5f98;border:0;border-radius:16px;padding:14px 18px;font-weight:800;font-size:16px;width:100%;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;box-shadow:0 6px 20px rgba(0,40,80,.18)}
+.cta span{font-weight:500;font-size:14px;color:#3f6f93;display:block}
+.cta svg{flex:none}
+@media(min-width:640px){.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:center}.hero .ht{grid-row:1}.heroart{grid-column:2;grid-row:1 / span 2;max-height:300px}}
+.ch{padding-top:28px}
+.chh{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.chn{width:44px;height:44px;border-radius:14px;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.chh h2{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.chh p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.chbar{height:6px;background:var(--tint2);border-radius:9px;margin:8px 0 0;overflow:hidden}
+.chbar i{display:block;height:100%;background:var(--sky);border-radius:9px}
+.lc{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px;box-shadow:var(--shadow)}
+.lc:hover{border-color:var(--sky)}
+.lc b{display:block;font-size:16px;line-height:1.3}
+.lc small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.bd{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--skyd);font-weight:800}
+.lc.done .bd{background:var(--sky);color:#fff}
+.chev{color:var(--mute)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:4px;padding-bottom:4px}
+.tab{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;font-size:13px;font-weight:600;color:var(--mute);border-radius:12px;min-height:56px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--sky)}
+.tab.on svg{stroke-width:2.4}
+.vh{padding-top:22px}
+.vh h2{font-size:clamp(28px,6vw,36px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.vh p{color:var(--mute);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn{background:var(--sky);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:700;font-size:16px;min-height:48px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:var(--tint);color:var(--skyd)}
+.btn.alt{background:var(--acc)}
+/* lesson player */
+.ls{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.lsbar{padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.lsbar .in{display:flex;align-items:center;gap:12px;height:56px}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--tint);display:grid;place-items:center;flex:none}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:6px;border-radius:9px;background:var(--tint2)}
+.segs i.f{background:var(--sky)}
+.lsn{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
+.lsb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.lsb .in{padding-top:18px;padding-bottom:28px}
+.lst{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 6px}
+.lsf{border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+.lsf .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding-top:10px;padding-bottom:10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--tint);color:var(--skyd)}
+.tag.tD{background:var(--tint2)}
+.tag.tF{background:var(--sky);color:#fff}
+.tag.tE{background:var(--goodt);color:var(--good)}
+.tag.tQ,.tag.tP{background:var(--acct);color:var(--acc)}
+.st h3{font-size:clamp(24px,5.6vw,30px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 12px;text-wrap:balance}
+.tx{font-size:17px}
+.tx p{margin:0 0 12px}
+.tx ul{margin:0 0 12px;padding-left:20px}
+.tx li{margin-bottom:6px}
+.fm{background:var(--tint);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-weight:700;text-align:center;font-size:17px}
+.box{border-left:4px solid var(--sky);background:var(--wg);padding:10px 14px;border-radius:0 12px 12px 0;margin:0 0 12px}
+.wg{background:var(--wg);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:6px}
+.fig{position:relative;height:280px;margin:0 -4px 6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:var(--wg);stroke-width:4px;stroke-linejoin:round}
+.gr{stroke:var(--line);stroke-width:1}
+.ax{stroke:var(--mute);stroke-width:1.6;fill:none}
+.gd{stroke:var(--mute);stroke-dasharray:4 4;fill:none}
+.tk{font-size:13px;fill:var(--mute)}
+.al{font-size:13px;fill:var(--mute);font-weight:600}
+.ll{font-size:14px;font-weight:800}
+.pl{font-size:14px;font-weight:700;fill:var(--ink)}
+.pt{stroke:var(--wg);stroke-width:3}
+.rg{display:block;margin:10px 0 4px}
+.rl{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.rl b{color:var(--sky);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--tint2);border-radius:9px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--sky);border:4px solid #fff;margin-top:-10px;box-shadow:0 2px 6px rgba(0,60,120,.3)}
+input[type=range]::-moz-range-track{height:8px;background:var(--tint2);border-radius:9px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sky);border:4px solid #fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;margin-top:10px}
+.stats:has(>.sc:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.sc span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.sc b{display:block;font-size:18px;overflow-wrap:anywhere;line-height:1.3;font-variant-numeric:tabular-nums}
+.sky{color:var(--sky)}.good{color:var(--good)}.bad{color:var(--bad)}.acc{color:var(--acc)}
+.note{font-size:15px;color:var(--mute);margin:8px 0 0}
+.diag{font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin:2px 0 4px}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.bars{margin-top:8px}
+.br{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.br>span{color:var(--mute);font-weight:600;white-space:nowrap}
+.br>b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bt{position:relative;height:16px;background:var(--tint2);border-radius:6px}
+.bt i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--sky) 35%,transparent);border-radius:6px}
+.br.buy .bt i{background:var(--sky)}
+.bt em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--acc);border-radius:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--tint2);padding:4px;border-radius:14px;margin-bottom:8px}
+.seg button{border:0;background:none;border-radius:11px;padding:10px 6px;font-weight:700;font-size:14px;min-height:44px}
+.seg button.on{background:var(--card);color:var(--sky);box-shadow:var(--shadow)}
+.scroll{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}
+.tb th,.tb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tb th{font-size:13px;color:var(--mute);font-weight:700}
+.tb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;margin:8px 0;min-height:44px}
+.tg input{width:22px;height:22px;accent-color:var(--sky)}
+.bk{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
+.bike{width:100%;height:auto;aspect-ratio:40/26;color:var(--mute);opacity:.55}
+.bike.g{color:var(--sky);opacity:1}
+.bike.gone{opacity:.15}
+.rounds{margin:8px 0 0;padding-left:22px;font-size:15px}
+.rounds li{margin-bottom:4px}
+.mx{display:grid;grid-template-columns:5.6em minmax(0,1fr) minmax(0,1fr);gap:6px;margin:10px 0;font-size:14px}
+.mh{font-weight:700;color:var(--mute);align-self:center;font-size:13px;line-height:1.25}
+.mc{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.mc b{display:block;font-size:20px;color:var(--sky)}
+.mc span{font-size:13px;color:var(--mute)}
+.mc.nash{border-style:dashed;border-color:var(--acc)}
+.mc.hit{background:var(--tint2);border-color:var(--sky);border-style:solid}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chain{list-style:none;margin:8px 0 0;padding:0}
+.chain li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.chain li.sh{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.chain li{transition:none}}
+.ar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px}
+.ar.u{background:var(--goodt);color:var(--good)}
+.ar.d{background:var(--badt);color:var(--bad)}
+.chain b{display:block;font-size:15px}
+.chain span{font-size:14px;color:var(--mute)}
+.fxs{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px;margin-top:8px}
+.fxc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fxc small{display:block;color:var(--mute);font-size:13px}
+.fxc b{display:block;font-size:20px;margin-top:2px}
+.fxc em{font-style:normal;font-size:14px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;font-size:16px;line-height:1.4;min-height:56px}
+.opt .ol{width:34px;height:34px;border-radius:10px;background:var(--tint);display:grid;place-items:center;font-weight:800;color:var(--skyd)}
+.opt.ok{border-color:var(--good);background:var(--goodt)}
+.opt.ok .ol{background:var(--good);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badt)}
+.opt.no .ol{background:var(--bad);color:#fff}
+.opts.lockd .opt{cursor:default}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:16px;background:var(--wg);border:1px solid var(--line)}
+.fb b{display:block;margin-bottom:4px}
+.keys{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.keys li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:17px;background:var(--wg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.keys li::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.dn{text-align:center;padding-top:20px}
+.dn h3{font-size:32px;margin:10px 0 6px;letter-spacing:-.02em}
+.dn p{color:var(--mute);margin:0 auto 18px;max-width:28em}
+.dnb{display:grid;gap:10px;max-width:420px;margin:0 auto}
+.flash{min-height:300px;border-radius:24px;background:linear-gradient(165deg,var(--hero),var(--hero2));color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:0;width:100%;margin-top:14px;box-shadow:0 10px 30px rgba(10,100,180,.2)}
+.flash small{opacity:.85;font-size:14px;font-weight:600}
+.flash strong{font-size:clamp(26px,6vw,34px);line-height:1.15;letter-spacing:-.015em;margin:8px 0}
+.flash p{font-size:17px;margin:8px 0 0;line-height:1.5}
+.flash.back{background:var(--card);color:var(--ink);border:2px solid var(--sky)}
+.fl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.meter{height:8px;border-radius:9px;background:var(--tint2);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--good)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.qcard h3{font-size:20px;line-height:1.35;margin:8px 0 14px}
+.srch{width:100%;font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin-top:14px}
+.term{border-bottom:1px solid var(--line);padding:14px 0}
+.term b{font-size:17px}
+.term p{margin:4px 0 6px;color:var(--ink);font-size:16px}
+.term button{background:none;border:0;color:var(--sky);font-weight:700;font-size:14px;padding:6px 0}
+.empty{color:var(--mute);padding:20px 0}
+.foot{color:var(--mute);font-size:13px;padding:26px 0 10px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.6em;margin-inline-start:-7em;color:var(--mute);font-size:13px;font-weight:700}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bike" viewBox="0 0 40 26"><circle cx="8" cy="19" r="5.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="19" r="5.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 19 15 10h11l6 9M15 10l5 9h6M24 4h5l3 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="top"><div class="in">
+<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a8fdc"/><path d="M7 9l18 14M7 23 25 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="3.6" fill="#ffb199" stroke="#fff" stroke-width="1.6"/></svg>
+<div class="brand">Kinh tế học bỏ túi</div><button class="pill inst" id="inst" hidden>Cài app</button><div class="pill" id="pill">0/18 bài</div>
+</div></header>
+
+<main>
+<section id="v-home">
+ <div class="hero"><div class="in">
+  <div class="ht">
+   <h1>Kinh tế dễ hiểu, gần với đời thường</h1>
+   <p>18 bài ngắn về giá cả ngoài chợ, tiền lương, tiết kiệm, trả góp, ngân hàng và đồng đô la. Mỗi bài có ví dụ quen thuộc, phần tự tay thử và câu hỏi vui.</p>
+  </div>
+  <svg class="heroart" viewBox="0 0 360 220" role="img" aria-label="Đường cung và đường cầu cắt nhau tại điểm cân bằng">
+   <g fill="#fff" opacity=".2"><ellipse cx="96" cy="34" rx="44" ry="12"/><ellipse cx="120" cy="26" rx="26" ry="14"/><ellipse cx="236" cy="28" rx="40" ry="10"/><ellipse cx="216" cy="22" rx="22" ry="11"/></g>
+   <g stroke="#fff" stroke-opacity=".18"><path d="M40 60H340M40 108H340M40 156H340M118 20V190M194 20V190M270 20V190"/></g>
+   <path d="M40 16V190H344" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <path d="M194 108V190M194 108H40" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 5" fill="none" opacity=".8"/>
+   <path d="M58 40 330 176" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+   <path d="M58 176 330 40" stroke="#ffb199" stroke-width="6" stroke-linecap="round"/>
+   <circle class="pulse" cx="194" cy="108" r="15" fill="none" stroke="#fff" stroke-width="3"/>
+   <circle cx="194" cy="108" r="15" fill="#ffd34d" stroke="#fff" stroke-width="3"/>
+   <text x="194" y="114" text-anchor="middle" font-size="17" font-weight="800" fill="#0a5f98">₫</text>
+   <text x="256" y="178" font-size="15" font-weight="700" fill="#fff">Cầu</text>
+   <text x="246" y="52" font-size="15" font-weight="700" fill="#ffd3c4">Cung</text>
+   <text x="46" y="14" font-size="13" fill="#fff" opacity=".9">Giá</text>
+   <text x="344" y="210" font-size="13" fill="#fff" opacity=".9" text-anchor="end">Lượng</text>
+  </svg>
+  <div>
+   <div class="herorow"><svg class="ring" viewBox="0 0 60 60" id="ring"></svg><div class="hstat" id="hstat"></div></div>
+   <button class="cta" id="cta"></button>
+  </div>
+ </div></div>
+ <div class="in" id="chapters"></div>
+ <div class="in foot">Số liệu trong các mô hình là ví dụ minh họa để học, không phải số liệu thống kê chính thức.</div>
+</section>
+
+<section id="v-cards" hidden><div class="in">
+ <div class="vh"><h2>Thẻ ôn tập</h2><p>Nhìn thuật ngữ, tự nhắc định nghĩa trong đầu rồi mới lật thẻ.</p></div>
+ <div class="meter"><i id="kmeter"></i></div><p class="note" id="kcount"></p>
+ <button class="flash" id="flash"></button>
+ <div class="fl2"><button class="btn ghost" id="kno">Chưa nhớ</button><button class="btn" id="kyes">Đã nhớ</button></div>
+ <p class="note" style="text-align:center"><button class="chip" id="kreset">Ôn lại từ đầu</button></p>
+</div></section>
+
+<section id="v-quiz" hidden><div class="in">
+ <div class="vh"><h2>Kiểm tra tổng hợp</h2><p>10 câu ngẫu nhiên. Chọn phạm vi rồi bắt đầu.</p></div>
+ <div class="chips" id="qscope"></div>
+ <div id="qbox"></div>
+</div></section>
+
+<section id="v-terms" hidden><div class="in">
+ <div class="vh"><h2>Thuật ngữ</h2><p id="tcount"></p></div>
+ <input class="srch" id="tsearch" type="search" placeholder="Tìm: lạm phát, lãi kép, tỷ giá…" aria-label="Tìm thuật ngữ">
+ <div id="tlist"></div>
+</div></section>
+</main>
+
+<nav class="tabs" aria-label="Điều hướng"><div class="in">
+ <button class="tab on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5 2.5 2.5 0 0 0 6.5 24"/><path d="M8 7h8M8 11h6"/></svg>Bài học</button>
+ <button class="tab" data-v="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Ôn thẻ</button>
+ <button class="tab" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Kiểm tra</button>
+ <button class="tab" data-v="terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Thuật ngữ</button>
+</div></nav>
+
+<div class="ls" id="lesson" hidden>
+ <div class="lsbar"><div class="in"><button class="x" id="lsX" aria-label="Đóng bài học"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="segs" id="segs"></div><span class="lsn" id="lsN"></span></div></div>
+ <div class="lsb" id="lsB"><div class="in" id="lsBody"></div></div>
+ <div class="lsf"><div class="in"><button class="btn ghost" id="lsPrev">Quay lại</button><button class="btn" id="lsNext">Tiếp tục</button></div></div>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const sgn=(n,d=1)=>(n>0?'+':'')+fmt(n,d);
+let uid=0;
+const nice=m=>{const raw=m/4,p=10**Math.floor(Math.log10(raw)),f=raw/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p,a=[];for(let v=st;v<=m+1e-9;v+=st)a.push(+v.toFixed(6));return a};
+
+/* ---------- chart helper ---------- */
+function plot(box,spec){
+ const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const s=spec(),m={l:46,r:14,t:30,b:40},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const X=x=>m.l+x/s.xm*iw,Y=y=>m.t+ih-y/s.ym*ih,cl=y=>Math.max(-s.ym,Math.min(2*s.ym,y));
+  const id='cp'+(++uid),f1=n=>fmt(n,n%1?1:0);
+  let g=`<defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath></defs>`;
+  (s.yt||[]).forEach(v=>{g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${m.l-7}" y="${Y(v)+4}" text-anchor="end" class="tk">${f1(v)}</text>`});
+  (s.xt||[]).forEach(v=>{g+=`<text x="${X(v)}" y="${m.t+ih+18}" text-anchor="middle" class="tk">${f1(v)}</text>`});
+  g+=`<g clip-path="url(#${id})">`;
+  (s.areas||[]).forEach(a=>{g+=`<polygon points="${a.p.map(p=>X(p[0]).toFixed(1)+','+Y(cl(p[1])).toFixed(1)).join(' ')}" fill="${a.c}" fill-opacity="${a.o??.3}"/>`});
+  const labs=[];
+  (s.lines||[]).forEach(l=>{
+   let P=l.p;
+   if(l.f){P=[];const a=l.x0??0,b=l.x1??s.xm;for(let i=0;i<=90;i++){const x=a+(b-a)*i/90;P.push([x,l.f(x)])}}
+   g+=`<path d="${P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(cl(p[1])).toFixed(1)).join('')}" fill="none" stroke="${l.c}" stroke-width="${l.w||3}"${l.dash?' stroke-dasharray="7 6"':''} stroke-linecap="round" stroke-opacity="${l.o??1}"/>`;
+   if(l.lb){let q;if(l.lx!=null&&l.f)q=[l.lx,l.f(l.lx)];else{const ins=P.filter(p=>p[1]>=0&&p[1]<=s.ym&&p[0]<=s.xm);q=ins[ins.length-1]}
+    if(q)labs.push(`<text x="${X(q[0])+(l.la==='start'?6:-6)}" y="${Math.max(m.t+12,Y(q[1])-9)}" text-anchor="${l.la||'end'}" class="ll" fill="${l.c}">${l.lb}</text>`)}
+  });
+  g+='</g>';
+  g+=`<path d="M${m.l} ${m.t-8}V${m.t+ih}H${m.l+iw+6}" class="ax"/>`;
+  g+=`<text x="${m.l+iw}" y="${H-3}" text-anchor="end" class="al">${s.xl||''}</text><text x="6" y="16" class="al">${s.yl||''}</text>`;
+  (s.pts||[]).forEach(p=>{const x=X(p.x),y=Y(p.y);
+   if(p.g)g+=`<path d="M${x} ${y}V${m.t+ih}M${x} ${y}H${m.l}" class="gd"/>`;
+   g+=`<circle cx="${x}" cy="${y}" r="6.5" fill="${p.c}" class="pt"${p.o?` opacity="${p.o}"`:''}/>`;
+   if(p.lb){const R=p.side==='l'?x-m.l>p.lb.length*7.5+16:x>m.l+iw*.6;labs.push(`<text x="${x+(R?-11:11)}" y="${y-(p.dy??10)}" text-anchor="${R?'end':'start'}" class="pl">${p.lb}</text>`)}
+  });
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}${labs.join('')}</svg>`;
+ };
+ const ro=new ResizeObserver(draw);ro.observe(box);
+ return draw;
+}
+const rng=(k,label,min,max,step,val)=>`<label class="rg"><span class="rl"><span>${label}</span><b id="o-${k}"></b></span><input type="range" id="r-${k}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"></label>`;
+function bind(el,v,fm,upd){
+ $$('input[type=range]',el).forEach(i=>{const k=i.id.slice(2);const set=()=>{v[k]=+i.value;const o=$('#o-'+k,el);if(o)o.textContent=fm[k]?fm[k](v[k]):v[k]};set();i.addEventListener('input',()=>{set();upd()})});
+ upd();
+}
+const setR=(el,k,val)=>{const i=$('#r-'+k,el);i.value=val;i.dispatchEvent(new Event('input'))};
+const stats=a=>a.map(([l,v,c])=>`<div class="sc"><span>${l}</span><b class="${c||''}">${v}</b></div>`).join('');
+const bars=(rows,max)=>rows.map(r=>`<div class="br${r.on?' buy':''}"><span>${r.l}</span><div class="bt"><i style="width:${Math.max(0,Math.min(100,r.v/max*100))}%"></i>${r.m!=null?`<em style="left:${r.m/max*100}%"></em>`:''}</div><b>${r.t}</b></div>`).join('');
+const legend=a=>`<div class="lg">${a.map(([c,t,d])=>`<span><i style="background:${c}${d?';opacity:.5':''}"></i>${t}</span>`).join('')}</div>`;
+
+/* ---------- interactive widgets ---------- */
+const W={
+ppf(el){
+ el.innerHTML=`<div class="fig" id="fg"></div>${rng('x','Lượng gạo làm ra',0,100,5,40)}${rng('e','Số người, máy móc đang được dùng',50,100,5,100)}<div class="chips"><button class="chip" id="tech">Có máy móc mới</button></div><div class="stats" id="st"></div><p class="note" id="nt"></p>`;
+ const v={},s={t:1},f=(x,t)=>{const r=x/(100*t);return r>=1?0:100*t*Math.sqrt(1-r*r)};
+ const draw=plot($('#fg',el),()=>{const y=f(v.x,1)*v.e/100,L=[{f:x=>f(x,1),x1:100,c:'var(--sky)',lb:'Giới hạn',lx:94,la:'start'}];
+  if(s.t>1)L.push({f:x=>f(x,s.t),x1:125,c:'var(--good)',dash:1,lb:'Giới hạn mới',lx:112,la:'start'});
+  return{xm:130,ym:130,xl:'Gạo (nghìn tấn)',yl:'Điện thoại (nghìn chiếc)',xt:[0,50,100],yt:[50,100],lines:L,pts:[{x:v.x,y,c:v.e<100?'var(--bad)':'var(--acc)',g:1,lb:v.e<100?'Lãng phí':'Dùng hết sức'}]}});
+ const upd=()=>{draw();const y0=f(v.x,1),y1=f(Math.min(100,v.x+10),1);
+  $('#st',el).innerHTML=stats([['Điện thoại làm ra',fmt(y0*v.e/100)+' nghìn'],['Muốn thêm 10 nghìn tấn gạo phải bỏ',v.x>=100?'—':fmt(y0-y1,1)+' nghìn điện thoại','acc']]);
+  $('#nt',el).textContent=v.e<100?`Chỉ dùng ${v.e}% sức: nhiều người thất nghiệp, máy bỏ không. Lẽ ra có thể làm thêm cả gạo lẫn điện thoại.`:v.x<=30?'Lúc đầu thêm gạo chẳng mất bao nhiêu điện thoại: ta chuyển người giỏi trồng lúa ra đồng trước.':v.x>=70?'Về cuối, thêm chút gạo phải bỏ rất nhiều điện thoại: ta buộc phải bắt cả kỹ sư đi cấy.':'Kéo thanh trượt sang phải và xem cái giá phải bỏ ra tăng dần.'};
+ bind(el,v,{x:x=>x+' nghìn tấn',e:x=>x+'%'},upd);
+ $('#tech',el).onclick=e=>{s.t=s.t>1?1:1.25;e.currentTarget.classList.toggle('on',s.t>1);upd()};
+},
+coffee(el){
+ const MB=[60,45,34,26,19,13,8];
+ el.innerHTML=`<p class="note">Thanh xanh: ly đó đáng bao nhiêu tiền với bạn. Vạch cam: giá một ly ở quán.</p><div class="bars" id="b"></div>${rng('p','Giá một ly',5,60,1,25)}<div class="stats" id="st"></div>`;
+ const v={};
+ const upd=()=>{const n=MB.filter(m=>m>=v.p).length,cs=MB.slice(0,n).reduce((a,m)=>a+m-v.p,0);
+  $('#b',el).innerHTML=bars(MB.map((m,i)=>({l:'Ly '+(i+1),v:m,m:v.p,t:m+'k',on:m>=v.p})),60);
+  $('#st',el).innerHTML=stats([['Nên mua',n+' ly','sky'],['Bạn “lời” thêm',cs+'k','good'],['Ly tiếp theo',n<MB.length?`chỉ đáng ${MB[n]}k mà giá ${v.p}k`:'đã mua hết']]);};
+ bind(el,v,{p:x=>x+'k'},upd);
+},
+comp(el){
+ el.innerHTML=`<p class="note">Mỗi năm, <b>nước A</b> làm được 30 tấn gạo <i>hoặc</i> 10 lô áo. <b>Nước B</b> làm được 40 tấn gạo <i>hoặc</i> 40 lô áo. B giỏi hơn A ở cả hai thứ.</p><div class="seg" id="md"><button class="on" data-m="0">Ai tự làm nấy</button><button data-m="1">Chia việc rồi đổi hàng</button></div><div id="pp">${rng('p','Giá: 1 lô áo đổi được',0.5,4,0.25,2)}</div><div class="scroll"><table class="tb" id="t"></table></div><div class="diag" id="dg"></div>`;
+ const v={},s={m:0};
+ const upd=()=>{const p=v.p;let A,B,PA,PB;
+  if(!s.m){A=[15,5];B=[20,20];PA=[15,5];PB=[20,20]}else{PA=[30,0];PB=[10,30];A=[18,12/p];B=[22,30-12/p]}
+  const gA=(A[0]-15)/3+(A[1]-5),gB=(B[0]-20)+(B[1]-20),c=g=>g>0.01?'good':g<-0.01?'bad':'';
+  $('#pp',el).hidden=!s.m;
+  $('#t',el).innerHTML=`<tr><th></th><th class="n">Làm ra<br>gạo · áo</th><th class="n">Được dùng<br>gạo · áo</th><th class="n">Lời thêm<br>(quy ra áo)</th></tr>`+[['Nước A',PA,A,gA],['Nước B',PB,B,gB]].map(r=>`<tr><td><b>${r[0]}</b></td><td class="n">${fmt(r[1][0])} · ${fmt(r[1][1],1)}</td><td class="n">${fmt(r[2][0])} · ${fmt(r[2][1],1)}</td><td class="n ${c(r[3])}"><b>${s.m?sgn(r[3]):'0'}</b></td></tr>`).join('')+`<tr><td><b>Cộng lại</b></td><td class="n">${fmt(PA[0]+PB[0])} · ${fmt(PA[1]+PB[1],1)}</td><td class="n">${fmt(A[0]+B[0])} · ${fmt(A[1]+B[1],1)}</td><td></td></tr>`;
+  $('#dg',el).innerHTML=!s.m?'Mỗi nước chia đôi sức làm cả hai thứ. Cộng lại có 35 tấn gạo và 25 lô áo.':`A dồn hết sức trồng lúa, B chủ yếu may áo, rồi A đổi 12 tấn gạo lấy áo của B. `+(gA>0.01&&gB>0.01?'<b class="good">Cả hai cùng có lợi</b>, dù B giỏi hơn ở mọi thứ.':gA<=0.01?'<b class="bad">Áo đắt quá, A không chịu</b>: A tự may 1 lô áo chỉ tốn 3 tấn gạo.':'<b class="bad">Áo rẻ quá, B không chịu</b>: B tự trồng 1 tấn gạo chỉ tốn 1 lô áo.');};
+ bind(el,v,{p:x=>fmt(x,2)+' tấn gạo'},upd);
+ $('#md',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;s.m=+b.dataset.m;$$('#md button',el).forEach(x=>x.classList.toggle('on',x===b));upd()};
+},
+sd(el){
+ const SC=[['Người dân có thêm tiền',20,null],['Có hàng khác rẻ hơn',-20,null],['Mất mùa, bão lũ',null,-20],['Được mùa',null,20],['Về ban đầu',0,0]];
+ el.innerHTML=`<div class="fig" id="fg"></div>${rng('d','Người mua (cầu)',-30,30,5,0)}${rng('s','Người bán (cung)',-30,30,5,0)}<div class="chips">${SC.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('')}</div><div class="stats" id="st"></div>`;
+ const v={},eq=()=>{const Q=(80+v.d+v.s)/2;return[Q,100+v.d-Q]};
+ const draw=plot($('#fg',el),()=>{const[Q,P]=eq(),ch=v.d||v.s;return{xm:100,ym:140,xl:'Số lượng',yl:'Giá',xt:[0,50,100],yt:[50,100],
+  lines:[{f:x=>100-x,c:'var(--sky)',o:.3,dash:1},{f:x=>20+x,c:'var(--acc)',o:.3,dash:1},{f:x=>100+v.d-x,c:'var(--sky)',lb:'Cầu',lx:86},{f:x=>20-v.s+x,c:'var(--acc)',lb:'Cung',lx:80}],
+  pts:(ch?[{x:40,y:60,c:'var(--mute)',o:.6}]:[]).concat([{x:Q,y:P,c:'var(--ink)',g:1,lb:`Giá ${fmt(P,1)}`,side:'l',dy:-5}])}});
+ const upd=()=>{draw();const[Q,P]=eq();$('#st',el).innerHTML=stats([['Giá chợ',fmt(P,1)+(P!==60?` (${sgn(P-60)})`:''),P>60?'bad':P<60?'good':''],['Lượng mua bán',fmt(Q,1)+(Q!==40?` (${sgn(Q-40)})`:''),'sky']])};
+ const ff=x=>x>0?'tăng +'+x:x<0?'giảm '+x:'bình thường';
+ bind(el,v,{d:ff,s:ff},upd);
+ $('.chips',el).onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const c=SC[+b.dataset.i];if(c[1]!=null)setR(el,'d',c[1]);if(c[2]!=null)setR(el,'s',c[2])};
+},
+elas(el){
+ el.innerHTML=`<div class="fig" id="fg"></div>${legend([['var(--sky)','Tiền thu trước',1],['var(--acc)','Tiền thu sau']])}${rng('e','Khách nhạy cảm với giá',0.1,3,0.1,0.5)}${rng('p','Thay đổi giá',-30,30,5,20)}<div class="chips">${[[0.2,'Xăng'],[0.5,'Gạo'],[1,'Áo quần'],[2.5,'Tour du lịch']].map(c=>`<button class="chip" data-e="${c[0]}">${c[1]}</button>`).join('')}</div><div class="stats" id="st"></div>`;
+ const v={},nq=()=>Math.max(0,100*(1-v.e*v.p/100)),np=()=>100*(1+v.p/100);
+ const draw=plot($('#fg',el),()=>{const Q=nq(),P=np();return{xm:200,ym:150,xl:'Số lượng bán',yl:'Giá',xt:[0,100,200],yt:[50,100,150],
+  areas:[{p:[[0,0],[100,0],[100,100],[0,100]],c:'var(--sky)',o:.25},{p:[[0,0],[Q,0],[Q,P],[0,P]],c:'var(--acc)',o:.28}],
+  lines:[{p:[[100,100],[Q,P]],c:'var(--ink)',w:2,dash:1}],pts:[{x:100,y:100,c:'var(--sky)',lb:'Trước'},{x:Q,y:P,c:'var(--acc)',lb:'Sau',dy:-22}]}});
+ const upd=()=>{draw();const Q=nq(),P=np(),r=(P*Q/10000-1)*100;
+  $('#st',el).innerHTML=stats([['Số lượng bán',sgn(Q-100,0)+'%'],['Tiền thu về',sgn(r,1)+'%',r>0.05?'good':r<-0.05?'bad':''],['Khách hàng',v.e>1.001?'Rất nhạy giá':v.e<0.999?'Ít nhạy giá':'Trung bình','sky']])};
+ bind(el,v,{e:x=>x<0.4?'rất ít':x<1?'ít':x<1.5?'vừa':'nhiều',p:x=>sgn(x,0)+'%'},upd);
+ $('.chips',el).onclick=e=>{const b=e.target.closest('[data-e]');if(b)setR(el,'e',b.dataset.e)};
+},
+tax(el){
+ el.innerHTML=`<div class="fig" id="fg"></div>${legend([['var(--sky)','Người mua được lợi'],['var(--acc)','Người bán được lợi'],['var(--good)','Nhà nước thu'],['var(--bad)','Mất trắng']])}${rng('t','Thuế trên mỗi món hàng',0,70,5,20)}<div class="stats" id="st"></div><p class="note" id="nt"></p>`;
+ const v={},calc=()=>{const Q=(80-v.t)/2;return{Q,Pc:100-Q,Ps:20+Q}};
+ const draw=plot($('#fg',el),()=>{const{Q,Pc,Ps}=calc();return{xm:80,ym:110,xl:'Số lượng',yl:'Giá',xt:[0,20,40,60,80],yt:[20,60,100],
+  areas:[{p:[[0,100],[0,Pc],[Q,Pc]],c:'var(--sky)',o:.35},{p:[[0,20],[0,Ps],[Q,Ps]],c:'var(--acc)',o:.35},{p:[[0,Ps],[Q,Ps],[Q,Pc],[0,Pc]],c:'var(--good)',o:.3},{p:[[Q,Pc],[Q,Ps],[40,60]],c:'var(--bad)',o:.55}],
+  lines:[{f:x=>100-x,c:'var(--sky)',lb:'Cầu',lx:76},{f:x=>20+x,c:'var(--acc)',lb:'Cung',lx:72}],
+  pts:v.t?[{x:Q,y:Pc,c:'var(--sky)',lb:'Giá mua '+fmt(Pc,1),side:'l',dy:-5},{x:Q,y:Ps,c:'var(--acc)',lb:'Giá bán '+fmt(Ps,1),side:'l',dy:-5}]:[{x:40,y:60,c:'var(--ink)',g:1,lb:'Chưa thuế'}]}});
+ const upd=()=>{draw();const{Q}=calc(),T=v.t*Q,D=v.t*v.t/4;
+  $('#st',el).innerHTML=stats([['Người mua được lợi',fmt(Q*Q/2),'sky'],['Người bán được lợi',fmt(Q*Q/2),'acc'],['Nhà nước thu',fmt(T),'good'],['Mất trắng',fmt(D),'bad']]);
+  $('#nt',el).textContent=v.t===0?'Chưa có thuế: người mua và người bán được lợi nhiều nhất. Kéo thuế lên và xem phần đỏ.':v.t>40?'Thuế quá cao: tăng thêm thì nhà nước lại thu được ÍT hơn, còn phần mất trắng vẫn tăng.':v.t===40?'Ở mức thuế này nhà nước thu được nhiều nhất.':`Thuế ${v.t} làm ${fmt(D/16,1)}% lợi ích ban đầu mất trắng: không ai được, kể cả nhà nước.`};
+ bind(el,v,{t:x=>x},upd);
+},
+lemons(el){
+ const PERM=[3,17,8,12,0,19,6,14,10,1,15,5,18,9,2,13,7,16,11,4];
+ el.innerHTML=`<p class="note">20 chiếc xe cũ nhìn bề ngoài giống hệt nhau. Người bán biết xe mình tốt hay kém, người mua thì không.</p><div class="bk" id="bk"></div>${legend([['var(--sky)','Xe tốt: người mua sẵn trả 20tr, chủ xe chỉ bán nếu được từ 17tr'],['var(--mute)','Xe kém: người mua sẵn trả 10tr, chủ xe chịu bán từ 8tr',1]])}${rng('q','Tỷ lệ xe tốt trên chợ',0,100,5,50)}<label class="tg"><input type="checkbox" id="ins"><span>Có kiểm tra xe ở tiệm ngoài, có bảo hành</span></label><ol class="rounds" id="rd"></ol><div class="stats" id="st"></div>`;
+ const v={};
+ const upd=()=>{const q=v.q/100,ins=$('#ins',el).checked,ng=Math.round(q*20),p1=20*q+10*(1-q);let R,price,sold;
+  if(ins){R=['Người mua biết rõ xe nào tốt nên trả đúng giá: xe tốt khoảng 18,5tr, xe kém khoảng 9tr.','Xe nào cũng bán được, đôi bên đều vui.'];price='18,5 / 9tr';sold=ng}
+  else if(p1>=17){R=[`Không phân biệt được nên người mua chỉ dám trả mức trung bình: ${fmt(p1,1)}tr.`,`${fmt(p1,1)}tr vẫn từ 17tr trở lên nên chủ xe tốt vẫn chịu bán, dù hơi thiệt.`];price=fmt(p1,1)+'tr';sold=ng}
+  else{R=[`Không phân biệt được nên người mua chỉ dám trả mức trung bình: ${fmt(p1,1)}tr.`,`${fmt(p1,1)}tr thấp hơn 17tr, chủ xe tốt không bán nữa.`,'Người mua đoán ra chỉ còn xe kém, hạ giá xuống 10tr.','Chợ chỉ còn xe kém: hàng xấu đuổi hàng tốt.'];price='10tr';sold=0}
+  $('#bk',el).innerHTML=PERM.map(k=>`<svg class="bike${k<ng?' g':''}${k<ng&&!sold?' gone':''}" viewBox="0 0 40 26"><use href="#bike"/></svg>`).join('');
+  $('#rd',el).innerHTML=R.map(r=>`<li>${r}</li>`).join('');
+  $('#st',el).innerHTML=stats([['Giá trên chợ',price,'sky'],['Xe tốt bán được',sold+'/'+ng],['Lợi ích bị mất',(ng-sold)*3+'tr',ng-sold?'bad':'good']]);};
+ bind(el,v,{q:x=>x+'%'},upd);$('#ins',el).onchange=upd;
+},
+profit(el){
+ el.innerHTML=`<p class="note">Tiền mặt bằng 200 nghìn/ngày, bán hay không cũng phải trả. Làm càng nhiều, mỗi chiếc làm thêm càng tốn hơn vì thợ phải tăng ca, lò quá tải.</p><div class="fig" id="fg"></div>${legend([['var(--acc)','Tiền làm thêm 1 chiếc'],['var(--sky)','Giá vốn trung bình 1 chiếc'],['var(--good)','Giá bán']])}${rng('p','Giá bán ngoài chợ',5,100,1,60)}${rng('q','Số bánh làm mỗi ngày',2,40,1,15)}<div class="stats" id="st"></div><div class="diag" id="nt"></div>`;
+ const v={},TC=q=>200+10*q+q*q,MC=q=>10+2*q,ATC=q=>200/q+10+q;
+ const draw=plot($('#fg',el),()=>{const a=ATC(v.q);return{xm:40,ym:120,xl:'Số bánh',yl:'Nghìn đồng',xt:[0,10,20,30,40],yt:[20,40,60,80,100],
+  areas:[{p:[[0,a],[v.q,a],[v.q,v.p],[0,v.p]],c:v.p>=a?'var(--good)':'var(--bad)',o:.25}],
+  lines:[{f:MC,c:'var(--acc)'},{f:ATC,x0:2.4,c:'var(--sky)'},{f:()=>v.p,c:'var(--good)'}],
+  pts:[{x:v.q,y:v.p,c:'var(--good)'},{x:v.q,y:MC(v.q),c:'var(--acc)',g:1}]}});
+ const upd=()=>{draw();const pr=v.p*v.q-TC(v.q),qs=Math.max(0,Math.min(40,(v.p-10)/2)),ps=v.p*qs-(qs?TC(qs):200),m=MC(v.q);
+  $('#st',el).innerHTML=stats([['Lời/lỗ mỗi ngày',sgn(pr,0)+'k',pr>=0?'good':'bad'],['Làm thêm 1 chiếc',v.p>m?`lời ${v.p-m}k`:v.p<m?`lỗ ${m-v.p}k`:'hòa',v.p>=m?'good':'bad'],['Nên làm',fmt(qs,1)+' chiếc','sky'],['Lời nhiều nhất',sgn(ps,0)+'k',ps>=0?'good':'bad']]);
+  $('#nt',el).textContent=v.p<10?'Giá còn thấp hơn tiền bột, trứng, tiền công của mỗi chiếc: bán chiếc nào lỗ chiếc đó. Nên tạm nghỉ, chỉ mất tiền mặt bằng.':v.p<38.3?'Giá thấp quá nên làm cách nào cũng lỗ. Nhưng tiền bán vẫn đủ trả nguyên liệu, tiền công và bù được một phần mặt bằng, nên bán tiếp vẫn lỗ ít hơn đóng cửa.':v.p>m?'Chiếc làm thêm vẫn bán được giá cao hơn tiền làm ra nó: làm thêm đi.':v.p<m?'Chiếc cuối cùng tốn nhiều hơn giá bán: đang làm quá tay, nên bớt lại.':'Vừa khớp: đây là số bánh lời nhiều nhất.'};
+ bind(el,v,{p:x=>x+'k',q:x=>x+' chiếc'},upd);
+},
+game(el){
+ const PAY=[[10,4],[14,6]],N=['giữ giá','giảm giá'];let opp=0,R=[];
+ el.innerHTML=`<p class="note">Mỗi tháng bạn chọn giữ giá hay giảm giá. Số lớn trong ô là tiền lời của bạn, số nhỏ là của quán đối diện (triệu đồng). Chơi 8 tháng.</p><div class="chips" id="op">${['Ăn miếng trả miếng','Luôn giảm giá','Thất thường'].map((n,i)=>`<button class="chip${i?'':' on'}" data-o="${i}">${n}</button>`).join('')}</div><div class="mx" id="mx"></div><div class="acts" id="ac"></div><div class="stats" id="st"></div><div class="diag" id="dg"></div>`;
+ const om=()=>opp===0?(R.length?R[R.length-1][0]:0):opp===1?1:(Math.random()<.5?1:0);
+ const ren=()=>{const L=R[R.length-1],my=R.reduce((s,r)=>s+PAY[r[0]][r[1]],0),th=R.reduce((s,r)=>s+PAY[r[1]][r[0]],0);
+  $('#mx',el).innerHTML='<div></div><div class="mh">Đối thủ giữ giá</div><div class="mh">Đối thủ giảm giá</div>'+[0,1].map(a=>`<div class="mh">Bạn ${N[a]}</div>`+[0,1].map(b=>`<div class="mc${L&&L[0]===a&&L[1]===b?' hit':''}${a&&b?' nash':''}"><b>${PAY[a][b]}</b><span>đối thủ ${PAY[b][a]}</span></div>`).join('')).join('');
+  $('#ac',el).innerHTML=R.length<8?'<button class="btn" data-a="0">Giữ giá</button><button class="btn alt" data-a="1">Giảm giá</button>':'<button class="btn ghost" data-r="1" style="grid-column:1/-1">Chơi lại</button>';
+  $('#st',el).innerHTML=stats([['Tháng',R.length+'/8'],['Tiền lời của bạn',my+'tr','sky'],['Đối thủ',th+'tr']]);
+  $('#dg',el).innerHTML=!R.length?'Ô viền cam là kết quả dễ xảy ra nhất nếu hai quán chỉ đụng nhau một lần. Chọn nước đi đầu tiên.':R.length<8?`Tháng ${R.length}: bạn ${N[L[0]]}, đối thủ ${N[L[1]]}.`:`Hết 8 tháng. Nếu cả hai cùng giữ giá suốt, mỗi quán được 80tr. Bạn được <b>${my}tr</b>. ${opp===0?'Gặp đối thủ “ăn miếng trả miếng”, giữ giá là khôn nhất, trừ tháng cuối: phá giá đúng tháng 8 thì họ không kịp trả đũa.':opp===1?'Gặp đối thủ lúc nào cũng phá giá, giảm theo là cách duy nhất để khỏi thiệt nặng.':'Gặp đối thủ thất thường thì khó có cách nào chắc ăn.'}`;};
+ el.onclick=e=>{const o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]'),r=e.target.closest('[data-r]');
+  if(o){opp=+o.dataset.o;R=[];$$('#op .chip',el).forEach(c=>c.classList.toggle('on',c===o));ren()}
+  if(a&&R.length<8){R.push([+a.dataset.a,om()]);ren()}
+  if(r){R=[];ren()}};
+ ren();
+},
+gdp(el){
+ el.innerHTML=`<p class="note">Năm ngoái lương bạn 10 triệu/tháng.</p><div class="bars" id="b"></div>${rng('g','Lương năm nay tăng',0,20,1,5)}${rng('p','Giá cả tăng (lạm phát)',0,20,1,8)}<div class="stats" id="st"></div><p class="note" id="nt"></p>`;
+ const v={};
+ const upd=()=>{const L2=10*(1+v.g/100),R2=L2/(1+v.p/100),mx=Math.max(L2,10)*1.05,ch=(R2/10-1)*100;
+  $('#b',el).innerHTML=bars([{l:'Năm ngoái',v:10,t:'10tr'},{l:'Năm nay',v:L2,t:fmt(L2,1)+'tr',on:1},{l:'Sức mua',v:R2,t:fmt(R2,1)+'tr',on:1}],mx);
+  $('#st',el).innerHTML=stats([['Lương tăng',sgn(v.g,0)+'%','sky'],['Giá cả tăng',sgn(v.p,0)+'%','acc'],['Bạn thật sự',(ch>=0?'khá hơn ':'nghèo đi ')+fmt(Math.abs(ch),1)+'%',ch>=0?'good':'bad']]);
+  $('#nt',el).textContent=`“Sức mua” là lương năm nay tính theo giá năm ngoái: ${fmt(L2,1)} triệu bây giờ chỉ mua được lượng đồ mà năm ngoái tốn ${fmt(R2,1)} triệu.`;};
+ bind(el,v,{p:x=>x+'%',g:x=>x+'%'},upd);
+},
+fisher(el){
+ el.innerHTML=`<p class="note">Bạn gửi 100 triệu đồng tiết kiệm.</p><div class="fig" id="fg"></div>${legend([['var(--sky)','Số tiền trong sổ'],['var(--acc)','Sức mua thật của số tiền đó'],['var(--bad)','Nếu cất tiền mặt ở nhà',1]])}${rng('i','Lãi gửi ngân hàng',0,12,0.5,5)}${rng('p','Giá cả tăng mỗi năm',0,15,0.5,4)}${rng('n','Số năm',1,30,1,15)}<div class="stats" id="st"></div>`;
+ const v={};
+ const draw=plot($('#fg',el),()=>{const a=1+v.i/100,b=1+v.p/100,top=Math.max(100*a**v.n,100)*1.08;return{xm:v.n,ym:top,xl:'Năm',yl:'Triệu đồng',xt:[0].concat(nice(v.n)),yt:nice(top),
+  lines:[{f:t=>100*a**t,c:'var(--sky)'},{f:t=>100*(a/b)**t,c:'var(--acc)'},{f:t=>100/b**t,c:'var(--bad)',dash:1}]}});
+ const upd=()=>{draw();const a=1+v.i/100,b=1+v.p/100,r=(a/b-1)*100;
+  $('#st',el).innerHTML=stats([['Lãi thật mỗi năm',sgn(r,1)+'%',r>=0?'good':'bad'],['Trong sổ sau '+v.n+' năm',fmt(100*a**v.n,1)+'tr','sky'],['Chỉ mua được bằng',fmt(100*(a/b)**v.n,1)+'tr hôm nay','acc']]);};
+ bind(el,v,{i:x=>fmt(x,1)+'%/năm',p:x=>fmt(x,1)+'%',n:x=>x+' năm'},upd);
+},
+adas(el){
+ const SC=[['Giá xăng dầu tăng vọt',0,30],['Nhà nước kích cầu mạnh',30,0],['Dân bớt mua sắm',-30,0],['Máy móc mới, làm nhanh hơn',0,-20],['Về ban đầu',0,0]];
+ el.innerHTML=`<div class="fig" id="fg"></div>${legend([['var(--sky)','Tổng cầu: cả nước muốn mua'],['var(--acc)','Tổng cung: cả nước làm ra'],['var(--good)','Sức làm ra lúc bình thường']])}${rng('d','Người dân, doanh nghiệp mua sắm',-40,40,5,0)}${rng('s','Chi phí sản xuất (xăng, điện, lương)',-40,40,5,0)}<div class="chips">${SC.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('')}</div><div class="diag" id="dg"></div><div class="stats" id="st"></div>`;
+ const v={},eq=()=>{const Y=(200+v.d-v.s)/2;return[Y,Y+v.s]};
+ const draw=plot($('#fg',el),()=>{const[Y,P]=eq();return{xm:200,ym:220,xl:'Lượng hàng làm ra',yl:'Mức giá',xt:[0,100,200],yt:[50,100,150,200],
+  lines:[{p:[[100,0],[100,220]],c:'var(--good)',w:2.5},{f:y=>200-y,c:'var(--sky)',o:.3,dash:1},{f:y=>y,c:'var(--acc)',o:.3,dash:1},{f:y=>200+v.d-y,c:'var(--sky)',lb:'Cầu',lx:178},{f:y=>y+v.s,c:'var(--acc)',lb:'Cung',lx:150}],
+  pts:[{x:Y,y:P,c:'var(--ink)',g:1}]}});
+ const upd=()=>{draw();const[Y,P]=eq(),gap=Y-100,inf=P-100,u=Math.max(1,5-gap*.5);
+  $('#dg',el).innerHTML=gap<-0.1&&inf>0.1?'<b class="bad">Vừa đắt đỏ vừa ế ẩm (đình lạm):</b> giá tăng mà hàng làm ra ít đi, nhiều người mất việc. Ca khó nhất: kích cầu thì giá càng tăng, thắt chặt thì càng ế.':gap>0.1&&inf>0.1?'<b class="acc">Kinh tế nóng:</b> mua sắm mạnh, làm ra nhiều hơn bình thường nhưng giá leo thang. Về lâu dài lương và chi phí sẽ đuổi theo.':gap<-0.1&&inf<-0.1?'<b class="bad">Suy thoái:</b> hàng ế, giá giảm, nhiều người mất việc. Lúc này hạ lãi suất, nhà nước chi tiêu thêm sẽ giúp ích.':gap>0.1&&inf<-0.1?'<b class="good">Tin vui:</b> chi phí giảm nên hàng vừa rẻ hơn vừa làm ra nhiều hơn.':'<b class="good">Bình thường:</b> nền kinh tế chạy đúng sức.';
+  $('#st',el).innerHTML=stats([['Hàng làm ra so với bình thường',sgn(gap,1)+'%',gap<0?'bad':gap>0?'good':''],['Giá cả chung',sgn(inf,1)+'%',inf>0?'bad':inf<0?'good':''],['Thất nghiệp (ước tính)','≈ '+fmt(u,1)+'%','sky']]);};
+ const ff=x=>x>0?'+'+x:x<0?String(x):'bình thường';
+ bind(el,v,{d:ff,s:ff},upd);
+ $('.chips',el).onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const c=SC[+b.dataset.i];setR(el,'d',c[1]);setR(el,'s',c[2])};
+},
+money(el){
+ el.innerHTML=`<p class="note">Bạn gửi 100 triệu vào ngân hàng A. Ngân hàng giữ lại một phần, cho người khác vay phần còn lại. Người vay đem tiền đi mua hàng, người bán hàng lại gửi vào ngân hàng B, rồi C…</p>${rng('r','Phần ngân hàng giữ lại',5,50,5,10)}${rng('c','Phần người dân giữ tiền mặt',0,50,5,0)}<div class="bars" id="b"></div><div class="stats" id="st"></div>`;
+ const v={};
+ const upd=()=>{const k=(1-v.r/100)*(1-v.c/100),T=100/(1-k);
+  $('#b',el).innerHTML=bars(Array.from({length:8},(_,i)=>{const D=100*k**i;return{l:'Lần '+(i+1),v:D,t:fmt(D,1)+'tr',on:1}}),100);
+  $('#st',el).innerHTML=stats([['Tổng tiền gửi tạo ra',fmt(T,0)+'tr','sky'],['Nhân lên',fmt(T/100,1)+' lần','acc'],['Tiền mới xuất hiện',fmt(T-100,0)+'tr','good']]);};
+ bind(el,v,{r:x=>x+'%',c:x=>x+'%'},upd);
+},
+trans(el){
+ const S=[['Lãi suất của NHNN','NHNN hạ lãi suất cho các ngân hàng vay, bơm thêm tiền.','NHNN tăng lãi suất cho các ngân hàng vay, rút bớt tiền về.',-1],
+ ['Ngân hàng vay lẫn nhau','Các ngân hàng vay nhau rẻ hơn, chỉ sau vài ngày.','Các ngân hàng vay nhau đắt hơn, chỉ sau vài ngày.',-1],
+ ['Lãi vay và lãi gửi của bạn','Vài tuần đến vài tháng sau: vay mua nhà, vay làm ăn rẻ hơn; gửi tiết kiệm lãi thấp đi.','Vài tuần đến vài tháng sau: vay đắt hơn; gửi tiết kiệm lãi cao hơn.',-1],
+ ['Vay mượn, mua sắm, mở rộng làm ăn','Doanh nghiệp vay mở rộng, người dân mua trả góp nhiều hơn.','Doanh nghiệp hoãn dự án, người dân bớt mua trả góp.',1],
+ ['Giá nhà đất, cổ phiếu','Thường tăng; người có tài sản thấy mình giàu hơn nên chi tiêu thêm.','Chịu áp lực giảm; người ta thắt lưng buộc bụng.',1],
+ ['Tỷ giá đô la','Giữ tiền đồng kém hấp dẫn hơn, đô la có xu hướng lên giá, hàng xuất khẩu dễ bán hơn.','Giữ tiền đồng hấp dẫn hơn, đô la bớt nóng, hàng nhập khẩu rẻ hơn.',1],
+ ['Việc làm và giá cả','Khoảng 6 đến 18 tháng sau: thêm việc làm, kinh tế khởi sắc, nhưng giá cả cũng dễ tăng.','Khoảng 6 đến 18 tháng sau: giá cả hạ nhiệt, đổi lại kinh tế chậm lại.',1]];
+ el.innerHTML=`<div class="seg" id="sg"><button class="on" data-m="1">NHNN hạ lãi suất</button><button data-m="-1">NHNN tăng lãi suất</button></div><ol class="chain" id="ch"></ol>`;
+ const ren=m=>{const cut=m===1;$('#ch',el).innerHTML=S.map(s=>{const up=cut?s[3]>0:s[3]<0;return`<li><div class="ar ${up?'u':'d'}" aria-label="${up?'Tăng':'Giảm'}">${up?'↑':'↓'}</div><div><b>${s[0]}</b><span>${cut?s[1]:s[2]}</span></div></li>`}).join('');
+  const L=$$('#ch li',el),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;L.forEach((li,i)=>rm?li.classList.add('sh'):setTimeout(()=>li.classList.add('sh'),80+i*130))};
+ $('#sg',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#sg button',el).forEach(x=>x.classList.toggle('on',x===b));ren(+b.dataset.m)};
+ ren(1);
+},
+fiscal(el){
+ el.innerHTML=`<p class="note">Nhà nước chi 100 nghìn tỷ đồng làm đường. Công nhân, nhà thầu nhận tiền rồi đi chợ, mua sắm; người bán hàng có thêm tiền lại tiêu tiếp…</p>${rng('c','Nhận 10 đồng thì tiêu',0.5,0.95,0.05,0.8)}${rng('m','Phần tiêu vào hàng nhập khẩu',0,40,5,0)}<div class="bars" id="b"></div><div class="stats" id="st"></div>`;
+ const v={};
+ const upd=()=>{const k=v.c*(1-v.m/100),T=100/(1-k);
+  $('#b',el).innerHTML=bars(Array.from({length:8},(_,i)=>{const D=100*k**i;return{l:'Lần '+(i+1),v:D,t:fmt(D,1),on:1}}),100);
+  $('#st',el).innerHTML=stats([['1 đồng nhà nước chi tạo ra',fmt(T/100,1)+' đồng','acc'],['Thu nhập cả nước tăng',fmt(T,0)+' nghìn tỷ','sky'],['Nếu giảm thuế 100 thay vì chi',fmt(T-100,0)+' nghìn tỷ','good']]);};
+ bind(el,v,{c:x=>fmt(x*10,1)+' đồng',m:x=>x+'%'},upd);
+},
+grow(el){
+ el.innerHTML=`<div class="fig" id="fg"></div>${legend([['var(--sky)','Lãi kép (lãi nhập gốc)'],['var(--acc)','Lãi đơn (rút lãi ra tiêu)',1]])}${rng('a','Số tiền ban đầu',10,500,10,100)}${rng('r','Lãi suất',1,20,0.5,8)}${rng('n','Thời gian',1,40,1,25)}<div class="stats" id="st"></div>`;
+ const v={};
+ const draw=plot($('#fg',el),()=>{const r=v.r/100,top=v.a*(1+r)**v.n*1.08;return{xm:v.n,ym:top,xl:'Năm',yl:'Triệu đồng',xt:[0].concat(nice(v.n)),yt:nice(top),
+  lines:[{f:t=>v.a*(1+r)**t,c:'var(--sky)',w:3.5},{f:t=>v.a*(1+r*t),c:'var(--acc)',dash:1}]}});
+ const upd=()=>{draw();const r=v.r/100,C=v.a*(1+r)**v.n,S=v.a*(1+r*v.n);
+  $('#st',el).innerHTML=stats([['Lãi kép sau '+v.n+' năm',fmt(C,0)+'tr','sky'],['Lãi đơn',fmt(S,0)+'tr','acc'],['Phần “lãi đẻ ra lãi”',fmt(C-S,0)+'tr','good'],['Mẹo 72: tiền gấp đôi sau','≈ '+fmt(72/v.r,1)+' năm']]);};
+ bind(el,v,{a:x=>x+' triệu',r:x=>fmt(x,1)+'%/năm',n:x=>x+' năm'},upd);
+},
+fx(el){
+ const B=25000,I=[['Xưởng may xuất khẩu','Áo giá vốn 250.000đ, bán sang Mỹ',x=>'$'+fmt(250000/x,2),x=>x>B,'rẻ hơn với khách Mỹ, dễ bán','đắt hơn với khách Mỹ, khó bán'],
+  ['Người mua điện thoại nhập khẩu','Giá gốc 1.000 đô',x=>fmt(1000*x/1e6,1)+' triệu đ',x=>x<B,'rẻ hơn','đắt hơn'],
+  ['Doanh nghiệp nợ 1 triệu đô','Số tiền đồng cần để trả nợ',x=>fmt(x/1000,2)+' tỷ đ',x=>x<B,'nợ nhẹ đi','nợ nặng thêm'],
+  ['Gia đình nhận kiều hối','500 đô mỗi tháng',x=>fmt(500*x/1e6,2)+' triệu đ',x=>x>B,'nhận được nhiều tiền đồng hơn','nhận được ít tiền đồng hơn']];
+ el.innerHTML=`${rng('x','1 đô la đổi được',20000,30000,250,26250)}<div class="diag" id="dg"></div><div class="fxs" id="fx"></div>`;
+ const v={};
+ const upd=()=>{const x=v.x,pc=(x/B-1)*100;
+  $('#dg',el).innerHTML=x===B?'Mốc so sánh giả định: 1 đô = 25.000đ. Kéo thanh trượt để xem ai được, ai mất.':x>B?`<b>Đô la đắt lên ${fmt(pc,1)}%</b> so với mốc 25.000đ, tiền đồng yếu đi.`:`<b>Đô la rẻ đi ${fmt(-pc,1)}%</b> so với mốc 25.000đ, tiền đồng mạnh lên.`;
+  $('#fx',el).innerHTML=I.map(i=>{const g=i[3](x),same=x===B;return`<div class="fxc"><small>${i[0]} · ${i[1]}</small><b>${i[2](x)}</b><em class="${same?'':g?'good':'bad'}">${same?'tại mốc 25.000đ':(g?'Có lợi: ':'Bất lợi: ')+(g?i[4]:i[5])}</em></div>`}).join('');};
+ bind(el,v,{x:x=>fmt(x)+'đ'},upd);
+}
+};
+
+/* ---------- course content ---------- */
+const R=(h,b)=>({k:'R',h,b}),D=(h,b)=>({k:'D',h,b}),F=(w,h,b)=>({k:'F',w,h,b}),E=(h,b)=>({k:'E',h,b}),Q=(q,o,a,e)=>({k:'Q',q,o,a,e}),P=(q,o,a,e)=>({k:'P',q,o,a,e}),K=(...items)=>({k:'K',items});
+const TAG={R:'Hiểu nhanh',D:'Vì sao vậy?',F:'Tự tay thử',E:'Chuyện đời thường',Q:'Câu hỏi',P:'Đoán thử xem',K:'Nhớ nhanh'};
+const C=[
+{n:'Kinh tế trong đời thường',d:'Cách mỗi người chúng ta lựa chọn hằng ngày.',L:[
+{t:'Muốn nhiều mà tiền có hạn',s:'Được cái này thì mất cái kia',steps:[
+R('Được cái này, mất cái kia',`<p>Lương tháng có hạn, một ngày chỉ có 24 giờ. Vì vậy mỗi lần chọn làm việc này là bạn bỏ qua việc khác.</p><p>Thứ tốt nhất mà bạn bỏ qua chính là <b>cái giá thật</b> của lựa chọn. Người ta gọi nó là <b>chi phí cơ hội</b>.</p><div class="box">Ví dụ: nghỉ làm một ngày để đi chơi, bạn không chỉ tốn tiền xăng, tiền ăn mà còn mất luôn tiền công của ngày hôm đó.</div>`),
+P('Tối nay bạn đi xem phim (vé 100 nghìn) thay vì đi làm thêm 4 tiếng được trả 300 nghìn. Buổi xem phim thật ra tốn bao nhiêu?',['100 nghìn','300 nghìn','400 nghìn','0 đồng, vì xem phim rất vui'],2,'Bạn trả 100 nghìn tiền vé <i>và</i> mất 300 nghìn tiền công. Tổng cộng là 400 nghìn. Nếu buổi phim không đáng 400 nghìn với bạn, thì đó là lựa chọn chưa hay, dù “chỉ tốn 100 nghìn”.'),
+F('ppf','Cả nước cũng phải chọn',`<p>Giả sử cả nước chỉ làm hai thứ: gạo và điện thoại. Người, đất, máy móc có hạn, nên làm nhiều gạo thì phải bớt điện thoại. Kéo thanh trượt để thấy.</p>`),
+E('Tiền đã mất thì đừng tiếc',`<p>Bạn mua vé xem phim 100 nghìn, xem 20 phút thấy phim quá dở. Ngồi tiếp hay đi về?</p><p>Tiền vé đã mất, dù bạn ở lại hay về. Câu hỏi đúng là: <b>1 tiếng rưỡi còn lại dùng vào việc gì thì đáng hơn?</b></p><div class="box">Làm ăn cũng vậy. “Lỡ bỏ vốn rồi, ráng làm tiếp” là câu nói khiến nhiều người lỗ thêm. Chỉ nên hỏi: từ giờ trở đi, làm tiếp có lời không?</div>`),
+Q('Bạn bỏ việc làm thêm 5 triệu/tháng để đi học nghề, học phí 2 triệu/tháng. Mỗi tháng đi học thật ra tốn bao nhiêu?',['2 triệu','3 triệu','5 triệu','7 triệu'],3,'Học phí 2 triệu cộng 5 triệu thu nhập bị bỏ lỡ là 7 triệu. Đáng hay không thì so 7 triệu mỗi tháng với tay nghề và thu nhập bạn có được sau này.'),
+K('Mỗi lựa chọn đều có cái giá là thứ tốt nhất bị bỏ qua.','Cái giá đó gồm cả tiền bỏ ra lẫn thứ bạn bỏ lỡ.','Tiền đã mất, không lấy lại được thì đừng để nó quyết định thay bạn.')]},
+{t:'Mua thêm hay thôi?',s:'Cái thứ hai không ngon bằng cái đầu',steps:[
+R('Ly đầu tiên bao giờ cũng ngon nhất',`<p>Sáng ra, ly cà phê đầu tiên rất đáng tiền. Ly thứ hai vẫn ổn. Đến ly thứ năm thì chẳng muốn uống nữa.</p><p>Mỗi thứ thêm vào thường mang lại ít niềm vui hơn cái trước. Vì vậy cách quyết định khôn ngoan là:</p><div class="fm">Chỉ mua thêm khi cái thêm vào đáng giá hơn số tiền bỏ ra</div>`),
+F('coffee','Hôm nay uống mấy ly?',`<p>Đổi giá một ly ở quán và xem bạn nên mua mấy ly.</p>`),
+D('Vì sao nước rẻ mà vàng đắt?',`<p>Nước quan trọng hơn vàng rất nhiều, vậy mà rẻ hơn. Vì nước có quá nhiều: thêm một ca nước chẳng đáng bao nhiêu. Vàng thì hiếm, thêm một chỉ vàng vẫn rất quý.</p><div class="box">Giá cả không đo một thứ quan trọng cỡ nào, mà đo <b>thêm một chút nữa</b> thì đáng bao nhiêu. Giữa sa mạc, một chai nước có khi còn đắt hơn vàng.</div>`),
+P('9 giờ tối, quán cơm còn dư đồ ăn nấu sẵn, để đến mai sẽ phải bỏ. Bình thường một phần bán 40 nghìn. Có nên bán giảm còn 20 nghìn?',['Không, bán dưới giá là lỗ','Có, đồ ăn đằng nào cũng bỏ, bán được đồng nào hay đồng đó','Không, vì khách sẽ quen đòi giá rẻ','Chỉ bán nếu được 40 nghìn'],1,'Tiền chợ, tiền mặt bằng đã chi rồi, bán hay không cũng vậy. Phần cơm dư gần như không tốn thêm gì, nên bán 20 nghìn vẫn hơn đổ bỏ. Đó là lý do siêu thị có “giờ vàng giảm giá” buổi tối. (Sợ khách quen giá rẻ cũng có lý, nên siêu thị chỉ giảm vào giờ cố định.)'),
+Q('Đi ăn buffet, lúc nào nên dừng là hợp lý nhất?',['Khi đã ăn “đủ vốn” tiền vé','Khi miếng tiếp theo không còn ngon nữa','Khi đã thử hết các món','Không bao giờ dừng'],1,'Tiền vé đã trả rồi, ăn nhiều hay ít cũng vậy. Cố ăn cho “đủ vốn” chỉ làm bạn khó chịu. Dừng khi miếng tiếp theo không còn mang lại niềm vui.'),
+K('Mỗi thứ thêm vào thường kém hấp dẫn hơn thứ trước.','Mua thêm khi cái thêm vào đáng hơn số tiền bỏ ra.','Giá cả phản ánh độ hiếm, không phải độ quan trọng.')]},
+{t:'Vì sao nên làm việc mình có lợi thế?',s:'Chia việc và đổi hàng, đôi bên cùng lợi',steps:[
+R('Ai cũng tự làm hết thì sẽ nghèo',`<p>Thử tưởng tượng bạn phải tự trồng rau, tự may áo, tự sửa xe, tự làm điện thoại. Cuộc sống chắc chắn rất vất vả.</p><p>Xã hội giàu lên nhờ <b>chia việc</b>: mỗi người làm một việc rồi mua bán với nhau. Điều bất ngờ là: ngay cả khi bạn giỏi hơn người khác ở mọi việc, bạn vẫn nên giao bớt việc cho họ.</p>`),
+E('Bà chủ quán phở và cô phụ bếp',`<p>Bà chủ nấu nước dùng ngon nhất, rửa bát cũng nhanh hơn cô phụ bếp. Vậy bà có nên tự rửa bát?</p><p>Không. Một giờ bà nấu nước dùng làm ra nhiều tiền hơn hẳn một giờ rửa bát. Thuê cô phụ bếp rửa bát, bà dồn sức nấu: quán bán được nhiều hơn, cô phụ bếp có việc làm.</p><div class="box">Nên làm việc mà khi làm nó, bạn <b>bỏ lỡ ít nhất</b>, chứ không nhất thiết là việc bạn làm nhanh nhất. Người ta gọi đó là <b>lợi thế so sánh</b>.</div>`),
+F('comp','Hai nước, hai mặt hàng',`<p>Nước B làm giỏi hơn nước A ở cả gạo lẫn áo. Bấm “Chia việc rồi đổi hàng” xem cả hai có lợi không, rồi thử đổi giá.</p>`),
+D('Đổi giá bao nhiêu thì cả hai chịu?',`<p>Nước A tự may 1 lô áo phải bỏ 3 tấn gạo. Nước B tự may 1 lô áo chỉ bỏ 1 tấn gạo.</p><p>Vậy giá đổi phải nằm <b>giữa 1 và 3 tấn gạo</b> cho mỗi lô áo thì cả hai mới thấy có lợi. Rẻ quá thì B không bán, đắt quá thì A không mua.</p><div class="box">Buôn bán làm “chiếc bánh” chung to ra, nhưng vẫn có người thiệt: thợ may ở nước A có thể mất việc và phải học nghề khác.</div>`),
+E('Việt Nam bán gì, mua gì?',`<p>Việt Nam bán ra nước ngoài nhiều gạo, cà phê, tôm cá, quần áo, giày dép và điện thoại lắp ráp. Ta mua về máy móc, xăng dầu, linh kiện.</p><p>Không phải vì ta không làm được những thứ kia, mà vì tập trung vào việc mình có lợi thế thì cả nước thu về nhiều hơn.</p>`),
+Q('Nước X làm 1 xe máy phải bỏ 10 cái áo. Nước Y làm 1 xe máy chỉ bỏ 4 cái áo. Đổi theo giá nào thì cả hai cùng có lợi?',['1 xe máy đổi 2 áo','1 xe máy đổi 7 áo','1 xe máy đổi 12 áo','Không giá nào cả'],1,'Nước Y nên làm xe máy. Y chịu bán nếu được hơn 4 áo, X chịu mua nếu trả ít hơn 10 áo. Giá 7 áo nằm giữa nên cả hai cùng có lợi.'),
+K('Chia việc rồi trao đổi giúp mọi người cùng khá lên.','Hãy làm việc mà khi làm nó bạn bỏ lỡ ít nhất.','Giá trao đổi phải có lợi cho cả hai bên thì mới thành.')]}
+]},
+{n:'Giá cả ngoài chợ',d:'Vì sao giá lên xuống, ai chịu thuế, mua đồ cũ sao cho khỏi hớ.',L:[
+{t:'Vì sao giá lên, giá xuống?',s:'Cung và cầu ngoài chợ',steps:[
+R('Người mua và người bán kéo co',`<ul><li><b>Cầu</b> là phía người mua: giá càng rẻ, người ta mua càng nhiều.</li><li><b>Cung</b> là phía người bán: giá càng cao, người ta càng muốn bán.</li></ul><p>Giá ngoài chợ dừng ở mức mà <b>lượng người muốn mua vừa khớp lượng người muốn bán</b>. Thiếu hàng thì giá lên, ế hàng thì giá xuống.</p>`),
+P('Giá thịt heo tăng mạnh. Chuyện gì xảy ra với thịt gà?',['Người ta mua gà ít đi','Người ta chuyển sang mua gà nhiều hơn, giá gà cũng tăng','Giá gà giảm','Không liên quan gì'],1,'Heo đắt thì nhiều nhà chuyển sang ăn gà. Người mua gà đông lên nên giá gà cũng nhích theo. Heo và gà là hai thứ <b>thay thế</b> cho nhau.'),
+F('sd','Kéo thử cung và cầu',`<p>Đường nét đứt là lúc bình thường (giá 60). Bấm các tình huống hoặc tự kéo thanh trượt.</p>`),
+E('Vì sao gần Tết cái gì cũng đắt?',`<p>Gần Tết ai cũng sắm sửa: người mua tăng vọt, trong khi người bán không kịp có thêm hàng, nên giá lên. Sau Tết thì ngược lại, rau, hoa, bánh mứt ế, giá giảm, có khi bán tháo.</p><p>Bão lũ làm mất mùa thì là chuyện của phía <b>người bán</b>: hàng ít đi nên giá rau tăng, dù người mua vẫn vậy.</p>`),
+D('Tin đồn tăng giá cũng làm giá tăng thật',`<p>Nghe tin “vàng sắp lên”, “đất sắp lên”, mọi người đổ xô đi mua. Chính việc đổ xô mua làm giá tăng thật, rồi càng nhiều người tin theo.</p><div class="box">Khi người ta mua chỉ để chờ bán lại chứ không để dùng, giá có thể bị đẩy lên quá cao rồi rơi mạnh. Đó là <b>bong bóng giá</b>, kiểu “sốt đất” rồi “đóng băng”.</div>`),
+Q('Năm nay sầu riêng được mùa lớn, nhà vườn thu hoạch gấp đôi. Giá sầu riêng sẽ thế nào?',['Tăng, vì nhiều người thích sầu riêng','Giảm, vì hàng nhiều lên mà người mua không tăng kịp','Không đổi','Tăng gấp đôi'],1,'Hàng nhiều lên gấp đôi, người bán phải hạ giá mới bán hết.'),
+K('Giá rẻ thì người ta mua nhiều, giá cao thì người ta muốn bán nhiều.','Thiếu hàng giá lên, thừa hàng giá xuống.','Tin đồn tăng giá có thể làm giá tăng thật, rồi vỡ.')]},
+{t:'Tăng giá, khách có bỏ đi không?',s:'Hàng thiết yếu và hàng “có cũng được”',steps:[
+R('Có thứ tăng giá vẫn phải mua',`<p>Xăng tăng giá, bạn vẫn phải đổ xăng đi làm. Vé xem phim tăng giá, bạn có thể ở nhà xem điện thoại.</p><ul><li><b>Hàng thiết yếu, khó thay thế</b> (xăng, điện, gạo, thuốc): tăng giá người ta vẫn mua gần như cũ.</li><li><b>Hàng có cũng được, dễ thay thế</b> (du lịch, trà sữa, một nhãn hàng cụ thể): tăng giá là khách bỏ đi.</li></ul>`),
+F('elas','Tăng giá có thu được nhiều tiền hơn?',`<p>Tiền thu về = giá × số lượng bán, chính là diện tích hình chữ nhật. Thử tăng giá 20% với xăng, rồi với tour du lịch.</p>`),
+D('Bài học cho người bán hàng',`<ul><li>Khách <b>ít nhạy</b> với giá: tăng giá thường thu được nhiều tiền hơn.</li><li>Khách <b>rất nhạy</b> với giá: giảm giá để bán nhiều lên, có khi lại thu được nhiều hơn.</li></ul><p>Vì vậy vé máy bay đặt sớm thì rẻ (khách đi chơi, dễ đổi ý), còn đặt sát giờ thì rất đắt (khách đi công việc, buộc phải bay).</p><div class="box">Để lâu thì người ta tìm được cách thay thế: xăng đắt lâu thì chuyển sang xe điện, đi chung xe. Nên về lâu dài, khách nào cũng nhạy giá hơn.</div>`),
+P('Cả nước được mùa lúa, sản lượng tăng 20%. Người ta không vì gạo rẻ mà ăn nhiều cơm hơn bao nhiêu. Thu nhập của nông dân sẽ thế nào?',['Tăng 20%','Tăng hơn 20%','Có thể giảm','Không đổi'],2,'Muốn bán hết lượng gạo dư, giá phải giảm rất mạnh, có khi hơn 20%. Tiền thu về giảm: “được mùa mất giá”.'),
+Q('Thứ nào khi tăng giá, người mua gần như vẫn phải mua như cũ?',['Vé xem phim ở một rạp','Thuốc điều trị bệnh mãn tính','Một nhãn nước ngọt','Tour du lịch Thái Lan'],1,'Thuốc chữa bệnh là thiết yếu và khó thay thế, giá tăng người bệnh vẫn phải mua.'),
+K('Hàng thiết yếu: tăng giá vẫn phải mua.','Hàng dễ thay thế: tăng giá là mất khách.','Được mùa có thể mất giá vì người ta không ăn thêm bao nhiêu.')]},
+{t:'Thuế cuối cùng ai trả?',s:'Thuế thu ở người bán, người mua vẫn gánh',steps:[
+R('Thuế làm giá cao hơn và bán được ít hơn',`<p>Khi nhà nước đánh thuế lên một món hàng, giá người mua trả sẽ cao hơn số tiền người bán thật sự nhận. Phần chênh lệch là tiền thuế.</p><ul><li>Người mua trả nhiều hơn, người bán nhận ít hơn.</li><li>Số lượng mua bán giảm. Một số cuộc mua bán lẽ ra có lợi cho cả hai bên thì không còn xảy ra.</li></ul>`),
+F('tax','Đánh thuế thử',`<p>Kéo mức thuế. Phần màu đỏ là lợi ích “mất trắng”: không ai được, kể cả nhà nước.</p>`),
+D('Ai gánh nhiều hơn?',`<p>Không phải cứ ai nộp thuế thì người đó chịu. <b>Bên nào khó né hơn thì chịu nhiều hơn.</b> Thuế xăng do công ty xăng dầu nộp, nhưng người đi xe không thể không đổ xăng, nên phần lớn thuế nằm trong giá bán lẻ.</p><div class="box">Thuế càng cao, phần mất trắng tăng càng nhanh: thuế gấp đôi thì phần mất trắng gấp khoảng bốn. Thuế quá cao còn làm nhà nước thu được <b>ít đi</b>, vì người ta bỏ mua hoặc tìm cách trốn.</div>`),
+P('Khi tăng thuế dần từ thấp lên rất cao, tiền thuế nhà nước thu được sẽ thế nào?',['Tăng mãi không ngừng','Tăng lên rồi giảm xuống','Giảm ngay từ đầu','Không đổi'],1,'Lúc đầu thuế cao hơn thì thu nhiều hơn. Quá một mức nào đó, người ta mua quá ít nên tổng tiền thuế lại giảm. Trong mô hình vừa thử, thu nhiều nhất ở mức thuế 40.'),
+E('Ép giá thấp: muốn tốt mà thành dở',`<p>Giả sử có quy định giá phòng trọ không được quá 1 triệu, trong khi giá bình thường là 2 triệu. Người thuê mừng, nhưng nhiều chủ nhà thôi không cho thuê, hoặc chẳng buồn sửa chữa.</p><p>Kết quả: thiếu phòng, phải nhờ vả, phát sinh “tiền cọc ngầm”. Ép giá xuống quá thấp thường gây khan hiếm.</p>`),
+Q('Nhà nước tăng thuế xăng, thu từ các công ty xăng dầu. Ai chịu phần lớn?',['Công ty xăng dầu, vì họ nộp thuế','Người đi xe, vì vẫn phải đổ xăng dù giá tăng','Chia đều tuyệt đối','Không ai chịu'],1,'Người đi xe khó bớt đổ xăng, nên giá bán lẻ tăng gần đủ mức thuế.'),
+K('Thuế làm người mua trả nhiều hơn, người bán nhận ít hơn.','Bên khó né hơn gánh phần lớn thuế.','Thuế quá cao gây lãng phí lớn và có thể làm thu thuế giảm.')]},
+{t:'Mua đồ cũ sao cho khỏi hớ?',s:'Khi người bán biết nhiều hơn người mua',steps:[
+R('Người bán biết, người mua không biết',`<p>Đi mua xe máy cũ, điện thoại cũ, bạn lo nhất điều gì? Sợ mua phải đồ kém, vì người bán biết rõ món đồ còn bạn thì không.</p><p>Khi một bên biết nhiều hơn bên kia, người ta gọi là <b>thông tin lệch</b>. Chuyện này xảy ra khắp nơi: mua xe cũ, thuê thợ sửa nhà, mua bảo hiểm, tuyển nhân viên.</p>`),
+F('lemons','Chợ xe cũ',`<p>Nhà kinh tế George Akerlof chỉ ra: chỉ riêng việc người mua không phân biệt được xe tốt, xe kém cũng đủ làm cả chợ chỉ còn xe kém. Thử giảm tỷ lệ xe tốt xuống dưới 70%, rồi bật kiểm tra xe.</p>`),
+D('Hàng xấu đuổi hàng tốt',`<p>Người mua sợ bị hớ nên chỉ dám trả giá trung bình. Chủ xe tốt thấy giá đó quá thấp nên không bán nữa. Trên chợ còn toàn xe kém, người mua lại càng trả thấp. Cứ thế, hàng tốt bị đẩy ra khỏi chợ.</p><div class="box">Cách thoát: người bán hàng tốt phải <b>chứng minh</b> được hàng mình tốt bằng những việc người bán hàng kém không dám làm theo: bảo hành, cho mang đi kiểm tra ở tiệm ngoài, giấy tờ đầy đủ, uy tín lâu năm.</div>`),
+E('Có bảo hiểm rồi thì… ẩu hơn',`<p>Có người mua bảo hiểm xe xong thì bớt cẩn thận, nghĩ “hư đã có bảo hiểm lo”. Người ta gọi là <b>rủi ro đạo đức</b>.</p><p>Vì vậy công ty bảo hiểm thường bắt bạn tự chịu một phần thiệt hại, để bạn vẫn phải giữ gìn.</p>`),
+E('Khói xe, karaoke: cái giá người khác gánh',`<p>Hàng xóm hát karaoke tới khuya, cả xóm mất ngủ. Nhà máy xả thải, dân quanh vùng chịu bệnh. Khi cái giá đổ lên người ngoài cuộc, người gây ra không phải trả nên cứ làm nhiều.</p><p>Nhà nước thường đánh thuế, phạt hoặc đặt quy định để buộc người gây hại phải tính cả cái giá đó.</p>`),
+Q('Một người mua bảo hiểm xe rồi bắt đầu chạy ẩu hơn. Đây là hiện tượng gì?',['Hàng xấu đuổi hàng tốt','Rủi ro đạo đức','Được mùa mất giá','Chi phí cơ hội'],1,'Có người khác gánh rủi ro thay rồi thì bớt cẩn thận: đó là rủi ro đạo đức.'),
+Q('Vì sao người bán xe cũ có uy tín thường dám cam kết bảo hành?',['Để tự làm tăng chi phí','Để chứng minh xe tốt, điều mà người bán xe kém không dám làm theo','Vì luật bắt buộc mọi xe cũ phải bảo hành','Để bán được ít hơn'],1,'Bảo hành xe kém sẽ rất tốn tiền sửa, nên chỉ người bán xe tốt mới dám đưa ra. Vì vậy lời cam kết đó đáng tin.'),
+K('Người mua không phân biệt được tốt xấu thì chỉ dám trả giá thấp.','Giá thấp đẩy hàng tốt ra khỏi chợ.','Bảo hành, kiểm tra, giấy tờ, uy tín giúp hàng tốt được trả đúng giá.')]}
+]},
+{n:'Làm ăn buôn bán',d:'Tính lời lỗ, hiểu đối thủ, tránh chiến tranh giá.',L:[
+{t:'Làm bao nhiêu thì lời nhất?',s:'Tính lời lỗ cho một lò bánh',steps:[
+R('Chi phí có hai loại',`<ul><li><b>Chi phí cố định</b>: tiền thuê mặt bằng, tiền mua máy. Bán hay không cũng phải trả.</li><li><b>Chi phí theo số lượng</b>: bột, trứng, điện, tiền công. Làm càng nhiều càng tốn.</li></ul><p>Một điều ít người để ý: <b>đến một lúc nào đó, làm thêm một chiếc lại tốn hơn chiếc trước</b>, vì thợ phải tăng ca, lò quá tải, bánh hỏng nhiều hơn.</p>`),
+F('profit','Lò bánh của bạn',`<p>Giá bánh do thị trường quyết định. Bạn chỉ chọn làm bao nhiêu chiếc mỗi ngày. Kéo số bánh và xem lời lỗ.</p>`),
+D('Câu hỏi vàng: làm thêm 1 chiếc có lời không?',`<p>Đừng chỉ hỏi “tổng cộng đang lời hay lỗ”, mà hỏi: <b>làm thêm một chiếc nữa, bán ra có được nhiều hơn tiền làm ra nó không?</b> Còn lời thì làm thêm, bắt đầu lỗ thì dừng.</p><div class="box">Giá xuống thấp, đang lỗ, có nên đóng cửa ngay? Nếu tiền bán bánh vẫn đủ trả bột, trứng, tiền công và còn dư để bù một phần tiền mặt bằng, thì <b>cứ bán tiếp</b> trong lúc chờ giá lên. Đóng cửa thì vẫn mất trọn tiền mặt bằng.</div>`),
+P('Giá bánh đang thấp. Nếu bán tiếp thì mỗi ngày lỗ 150 nghìn. Nếu đóng cửa thì vẫn mất 200 nghìn tiền mặt bằng. Trước mắt nên làm gì?',['Đóng cửa ngay','Bán tiếp trong lúc chờ giá lên','Làm gấp đôi số bánh','Tự tăng giá lên thật cao'],1,'Lỗ 150 nghìn vẫn ít hơn mất 200 nghìn. Một lò bánh nhỏ cũng khó tự tăng giá khi xung quanh còn nhiều lò khác.'),
+E('Lời trên sổ và lời thật',`<p>Chị Hoa mở tiệm tạp hóa bằng 500 triệu tiền để dành, sổ sách mỗi tháng lời 12 triệu. Nghe khá ổn.</p><p>Nhưng nếu đi làm thuê, chị được 10 triệu/tháng. 500 triệu gửi ngân hàng cũng được khoảng 2 triệu tiền lãi mỗi tháng. Cộng lại là 12 triệu, bằng đúng tiền lời của tiệm.</p><div class="box">Tính lời thật phải trừ cả những gì mình bỏ lỡ: tiền lương đi làm thuê và tiền lãi của số vốn.</div>`),
+Q('Tiệm của chị Hoa (ví dụ trên) có đang lời thật không?',['Lời 12 triệu/tháng','Gần như hòa: 12 triệu chỉ bằng lương đi làm thuê cộng lãi tiết kiệm','Lỗ 12 triệu/tháng','Không tính được'],1,'Trừ 10 triệu lương bỏ lỡ và 2 triệu lãi bỏ lỡ thì lời thật gần bằng 0. Chị vẫn có thể chọn mở tiệm vì thích tự làm chủ, nhưng nên biết rõ con số này.'),
+K('Có chi phí cố định và chi phí theo số lượng.','Làm thêm khi chiếc làm thêm còn lời, dừng khi bắt đầu lỗ.','Lời thật phải trừ cả lương và lãi mà mình bỏ lỡ.')]},
+{t:'Nhiều đối thủ hay ít đối thủ?',s:'Từ sạp rau đến công ty điện',steps:[
+R('Bốn kiểu thị trường',`<div class="scroll"><table class="tb stack"><thead><tr><th>Kiểu</th><th>Ví dụ</th><th>Người bán có tự đặt giá được không?</th></tr></thead><tbody><tr><td data-l="Kiểu"><b>Rất nhiều người bán hàng giống nhau</b></td><td data-l="Ví dụ">Rau ở chợ đầu mối</td><td data-l="Tự đặt giá?">Gần như không: bán đắt hơn là khách sang sạp bên cạnh</td></tr><tr><td data-l="Kiểu"><b>Nhiều người bán, mỗi nhà một kiểu</b></td><td data-l="Ví dụ">Quán cà phê, tiệm tóc</td><td data-l="Tự đặt giá?">Được một chút nhờ không gian, tay nghề riêng</td></tr><tr><td data-l="Kiểu"><b>Vài công ty lớn</b></td><td data-l="Ví dụ">Nhà mạng điện thoại, hãng bay</td><td data-l="Tự đặt giá?">Khá nhiều, nhưng phải dè chừng đối thủ</td></tr><tr><td data-l="Kiểu"><b>Chỉ một người bán</b></td><td data-l="Ví dụ">Lưới điện, nước máy ở nhiều nơi</td><td data-l="Tự đặt giá?">Rất nhiều, nên nhà nước phải quản lý giá</td></tr></tbody></table></div>`),
+P('Ở chợ đầu mối, vì sao các sạp rau bán giá gần như giống hệt nhau?',['Vì các sạp bắt tay nhau','Vì rau giống nhau, sạp nào bán đắt hơn là khách sang sạp bên cạnh','Vì nhà nước quy định giá rau','Do ngẫu nhiên'],1,'Hàng giống nhau và đứng sát nhau, khách so giá rất dễ. Không sạp nào dám bán đắt hơn mặt bằng chung.'),
+D('Vì sao chỉ một người bán thì có hại?',`<p>Khi chỉ có một người bán, họ có thể bán ít đi mà giá cao hơn, vì khách không có chỗ nào khác để mua. Người mua thiệt, nhiều người không đủ tiền mua. Vì thế nhà nước thường kiểm soát giá điện, nước và cấm các công ty bắt tay nhau.</p><div class="box">Một mẹo người bán lớn hay dùng: <b>bán cùng một thứ với giá khác nhau</b> cho từng nhóm khách. Vé học sinh rẻ hơn, giờ thấp điểm rẻ hơn, khách sạn ngày thường rẻ hơn cuối tuần.</div>`),
+E('Vì sao khó cạnh tranh với Zalo hay Facebook?',`<p>Ứng dụng nhắn tin càng nhiều người dùng càng có ích: bạn bè ở đâu thì mình dùng ở đó. Một ứng dụng mới dù tốt hơn cũng khó kéo mọi người sang.</p><p>Đổi ngân hàng, đổi nhà mạng cũng ngại vì phiền. Những “bức tường” như vậy giúp công ty lớn giữ khách.</p>`),
+Q('Quán cà phê ở thành phố lớn giống kiểu thị trường nào nhất?',['Rất nhiều người bán hàng giống hệt nhau','Nhiều người bán, mỗi nhà một kiểu','Vài công ty lớn','Chỉ một người bán'],1,'Có rất nhiều quán, mở quán mới cũng dễ, nhưng mỗi quán có không gian, vị cà phê, vị trí riêng.'),
+K('Càng nhiều đối thủ bán hàng giống nhau, càng khó tự đặt giá.','Chỉ một người bán thì giá cao, hàng ít, nên cần nhà nước quản lý.','Bán giá khác nhau cho từng nhóm khách là mẹo phổ biến.')]},
+{t:'Cuộc chiến giảm giá',s:'Khi đối thủ cũng đang tính toán',steps:[
+R('Hai quán cà phê đối diện',`<p>Hai quán bán cùng giá, mỗi quán lời 10 triệu/tháng.</p><ul><li>Một quán lén giảm giá: hút hết khách bên kia, lời 14 triệu; quán kia chỉ còn 4 triệu.</li><li>Cả hai cùng giảm giá: khách chia đều mà giá thấp, mỗi quán chỉ còn 6 triệu.</li></ul><div class="box">Dù đối thủ làm gì, giảm giá có vẻ luôn lợi hơn cho mình. Ai cũng nghĩ vậy nên cả hai cùng giảm, và cùng thiệt. Đây là <b>thế lưỡng nan</b> nổi tiếng (còn gọi là song đề tù nhân).</div>`),
+F('game','Chơi 8 tháng với quán đối diện',`<p>Bây giờ hai quán đối đầu nhiều tháng liền. Chọn kiểu đối thủ rồi quyết định từng tháng.</p>`),
+D('Vì sao người ta vẫn giữ giá với nhau?',`<p>Làm ăn lâu dài thì phá giá hôm nay sẽ bị trả đũa ngày mai. Cách chơi thường hiệu quả nhất là <b>“ăn miếng trả miếng”</b>: tử tế trước, ai chơi xấu thì đáp lại, người ta tử tế lại thì mình bỏ qua. Cũng vì vậy mà chữ tín rất quan trọng trong buôn bán.</p><div class="box">Ngược lại, các công ty lớn mà bắt tay nhau cùng giữ giá cao thì hay đổ vỡ, vì ai cũng muốn lén bán rẻ hơn một chút để giành khách. Ở Việt Nam, bắt tay ấn định giá là vi phạm luật cạnh tranh.</div>`),
+Q('Hai quán chỉ đụng nhau đúng một lần. Kết quả dễ xảy ra nhất là gì?',['Cả hai giữ giá, mỗi quán 10 triệu','Cả hai giảm giá, mỗi quán 6 triệu','Một quán giữ, một quán giảm','Cả hai đóng cửa'],1,'Quán nào cũng thấy giảm giá lợi hơn bất kể bên kia làm gì, nên cả hai cùng giảm, dù cùng giữ giá thì tốt hơn cho cả hai.'),
+Q('Vì sao các thỏa thuận “cùng giữ giá cao” giữa các công ty thường không bền?',['Vì chi phí tăng','Vì công ty nào cũng muốn lén bán rẻ hơn để giành khách','Vì khách tẩy chay','Vì giá luôn tự giảm'],1,'Khi các bên kia giữ giá cao, ai lén bán rẻ sẽ lời to. Ai cũng nghĩ vậy nên thỏa thuận dễ đổ.'),
+K('Ai cũng lo cho mình có thể khiến tất cả cùng thiệt.','Làm ăn lâu dài thì giữ chữ tín có lợi hơn.','“Ăn miếng trả miếng”: tử tế trước, đáp trả khi bị chơi xấu, rồi bỏ qua.')]}
+]},
+{n:'Tiền trong túi bạn',d:'Lạm phát, tiết kiệm, lãi kép và vay trả góp.',L:[
+{t:'Lương tăng có phải là giàu hơn?',s:'Lạm phát: vì sao tiền mất giá',steps:[
+R('Lạm phát là gì?',`<p>Lạm phát là khi <b>giá cả nói chung tăng lên</b>: tô phở, lít xăng, tiền nhà cùng đắt hơn. Cùng tờ 100 nghìn nhưng mua được ít đồ hơn năm trước.</p><p>Nhà nước đo lạm phát bằng cách theo dõi giá của một “giỏ hàng” gồm hàng trăm thứ người dân hay mua. Con số đó gọi là <b>chỉ số giá tiêu dùng (CPI)</b>.</p>`),
+F('gdp','Lương tăng, giá cũng tăng',`<p>Kéo hai thanh trượt để xem bạn có thật sự khá hơn không.</p>`),
+D('Vì sao giá cả tăng?',`<ul><li><b>Người mua quá đông</b>: ai cũng có tiền và muốn mua, hàng làm không kịp.</li><li><b>Chi phí tăng</b>: xăng, điện, nguyên liệu tăng giá, người bán buộc phải tăng theo.</li><li><b>Tiền in ra quá nhiều</b>: tiền nhiều lên mà hàng không nhiều thêm thì mỗi đồng mua được ít hơn.</li></ul><div class="box">Lạm phát nhẹ, vài phần trăm một năm, là bình thường. Việt Nam thường đặt mục tiêu giữ lạm phát quanh 4%. Lạm phát quá cao mới đáng sợ: lương không theo kịp, tiền để dành mất giá, người ta đổ xô mua vàng, đô la.</div>`),
+P('Lương bạn tăng 5%, giá cả tăng 8%. Thực tế bạn…',['Giàu hơn 5%','Giàu hơn 13%','Nghèo đi khoảng 3%','Không đổi'],2,'Lương mới mua được ít đồ hơn năm ngoái khoảng 3%. Lương tăng chậm hơn giá cả nghĩa là lương “thật” đang giảm.'),
+E('Ai thiệt, ai lợi khi giá cả tăng?',`<p><b>Thiệt:</b> người có lương cố định, người giữ nhiều tiền mặt, người gửi tiết kiệm lãi thấp.</p><p><b>Lợi:</b> người đang vay nợ, vì số nợ không đổi trong khi tiền mất giá, trả lại “nhẹ” hơn.</p><div class="box">Giá cả giảm liên tục cũng không tốt: người ta chờ rẻ hơn mới mua, cửa hàng ế, doanh nghiệp cắt giảm người làm.</div>`),
+Q('Vì sao một số nước như Zimbabwe từng có giá cả tăng hàng triệu lần?',['Vì giá dầu thế giới tăng','Vì chính phủ in tiền ồ ạt để chi tiêu','Vì người dân làm việc quá chăm','Vì người dân tiết kiệm quá nhiều'],1,'In tiền quá nhiều mà hàng hóa không tăng thì tiền mất giá rất nhanh. Người ta phải mang cả bao tiền đi mua ổ bánh mì.'),
+K('Lạm phát là giá cả chung tăng, tiền mua được ít hơn.','Lương tăng chậm hơn giá cả là nghèo đi.','In tiền quá nhiều là nguyên nhân của những đợt tăng giá khủng khiếp nhất.')]},
+{t:'Gửi tiết kiệm có thật sự lời?',s:'Lãi trên giấy và lãi thật',steps:[
+R('Lãi trên giấy và lãi thật',`<p>Gửi 100 triệu, lãi 5%/năm, cuối năm bạn có 105 triệu. Nhưng nếu giá cả tăng 4%, những thứ trước đây giá 100 triệu giờ đã là 104 triệu. Thật ra bạn chỉ khá hơn khoảng 1 triệu.</p><div class="fm">Lãi thật ≈ lãi ngân hàng − mức tăng giá</div>`),
+F('fisher','Theo dõi khoản tiết kiệm',`<p>So sánh ba đường: tiền trong sổ, sức mua thật của nó, và nếu bạn cất tiền mặt ở nhà.</p>`),
+D('Vì sao người ta hay mua vàng, mua đất?',`<p>Khi giá cả tăng nhanh hơn lãi tiết kiệm, gửi ngân hàng là mất dần sức mua. Người ta tìm chỗ “giữ giá” như vàng, đất, đô la. Nhưng những thứ đó lên xuống thất thường, mua đúng đỉnh thì lỗ nặng.</p><div class="box">Cất tiền mặt trong nhà là cách mất giá chắc chắn nhất. Giá cả tăng 4% mỗi năm thì sau 10 năm, 100 triệu chỉ còn mua được lượng đồ của khoảng 68 triệu hôm nay.</div>`),
+P('Lãi gửi tiết kiệm 6%/năm, giá cả tăng 4%/năm. Sau một năm bạn thật sự khá hơn khoảng bao nhiêu?',['10%','6%','Khoảng 2%','Nghèo đi 4%'],2,'Lãi thật ≈ 6% − 4% = 2%.'),
+Q('Khi nào gửi tiết kiệm thật ra làm bạn nghèo đi?',['Khi lãi suất trên 5%','Khi lãi ngân hàng thấp hơn mức tăng giá cả','Khi gửi kỳ hạn dài','Không bao giờ'],1,'Lãi thấp hơn mức tăng giá thì số tiền trong sổ tăng nhưng mua được ít đồ hơn.'),
+K('Lãi thật ≈ lãi ngân hàng trừ mức tăng giá.','Cất tiền mặt ở nhà là mất giá chắc chắn.','Vàng, đất có thể giữ giá nhưng lên xuống thất thường.')]},
+{t:'Lãi kép và cái bẫy trả góp',s:'Lãi đẻ ra lãi, theo cả hai chiều',steps:[
+R('Lãi mẹ đẻ lãi con',`<p><b>Lãi kép</b> là khi tiền lãi được cộng vào gốc rồi tiếp tục sinh lãi. Năm đầu chênh lệch nhỏ xíu, nhưng càng lâu càng lớn.</p><div class="box"><b>Mẹo nhẩm 72:</b> lấy 72 chia cho lãi suất là ra số năm để tiền gấp đôi. Lãi 6%/năm thì khoảng 12 năm tiền gấp đôi.</div>`),
+F('grow','Thời gian là bạn đồng hành',`<p>Thử kéo thời gian lên 40 năm với lãi 8%, rồi so với lãi đơn.</p>`),
+D('Lãi kép cũng chạy ngược khi bạn mắc nợ',`<p>Thẻ tín dụng, vay tiêu dùng không trả đúng hạn thì lãi chồng lãi, nợ phình rất nhanh. Vay 10 triệu lãi 3%/tháng mà để đó, sau 2 năm nợ thành khoảng 20 triệu.</p><div class="box">Cẩn thận với <b>“lãi phẳng”</b> khi mua trả góp: lãi tính trên số tiền vay ban đầu suốt cả kỳ, dù tháng nào bạn cũng trả bớt. Nên lãi thật gần gấp đôi con số quảng cáo. Luôn hỏi: <b>tổng cộng tôi phải trả bao nhiêu tiền?</b></div>`),
+E('Mua xe để chạy dịch vụ có đáng?',`<p>Bỏ 50 triệu mua xe chạy dịch vụ, mỗi năm lời 15 triệu, chạy được 4 năm. Tổng thu 60 triệu, nghe như lời 10 triệu.</p><p>Nhưng nếu đem 50 triệu gửi lãi 10%/năm, sau 4 năm bạn có khoảng 73 triệu. Còn 15 triệu lời mỗi năm, dù cũng đem gửi, cuối cùng chỉ thành khoảng 70 triệu.</p><div class="box">Làm gì cũng nên so với cách an toàn nhất là gửi ngân hàng. Lời ít hơn mà vất vả, rủi ro hơn thì không nên làm.</div>`),
+P('Lãi suất 8%/năm. Theo mẹo 72, bao lâu thì tiền gửi gấp đôi?',['Khoảng 6 năm','Khoảng 9 năm','Khoảng 12 năm','Khoảng 18 năm'],1,'72 chia 8 bằng 9 năm.'),
+Q('Mua trả góp với “lãi 1%/tháng tính trên số tiền vay ban đầu” trong 12 tháng. Lãi thật mỗi năm khoảng bao nhiêu?',['12%/năm','Khoảng 21–22%/năm, gần gấp đôi','6%/năm','1%/năm'],1,'Tháng nào bạn cũng trả bớt nợ nhưng lãi vẫn tính trên toàn bộ số vay ban đầu, nên lãi thật gần gấp đôi.'),
+K('Lãi kép: càng lâu càng mạnh.','Mẹo 72: lấy 72 chia lãi suất ra số năm gấp đôi.','Nợ cũng lãi kép; cẩn thận với lãi phẳng khi trả góp.')]}
+]},
+{n:'Ngân hàng và Nhà nước',d:'Ngân hàng làm ăn ra sao, lãi suất và tiền thuế đi đâu.',L:[
+{t:'Ngân hàng làm ăn thế nào?',s:'Nhận gửi, cho vay, và “nhân” tiền lên',steps:[
+R('Ngân hàng sống nhờ chênh lệch lãi',`<p>Ngân hàng nhận tiền gửi của bạn và trả lãi, ví dụ 5%/năm. Rồi đem số tiền đó cho người khác vay với lãi cao hơn, ví dụ 9%/năm. Phần chênh lệch dùng để trả lương, chi phí và làm lợi nhuận.</p><p>Ngân hàng không để toàn bộ tiền gửi trong két, chỉ giữ lại một phần (gọi là <b>dự trữ</b>) để ai cần rút thì có.</p>`),
+F('money','Một khoản gửi “đẻ” ra nhiều khoản gửi',`<p>Mỗi lần cho vay, tiền lại quay về ngân hàng dưới dạng một khoản gửi mới. Thử tăng phần ngân hàng giữ lại, hoặc cho người dân giữ thêm tiền mặt.</p>`),
+D('Nếu tất cả cùng rút một lúc?',`<p>Vì chỉ giữ một phần tiền mặt, không ngân hàng nào trả nổi nếu mọi người cùng hoảng loạn rút hết. Tin đồn có thể làm sụp cả ngân hàng đang làm ăn tốt.</p><div class="box">Vì vậy có <b>bảo hiểm tiền gửi</b>, và Ngân hàng Nhà nước sẵn sàng cho các ngân hàng vay khi khẩn cấp. Lưu ý: bảo hiểm tiền gửi chỉ trả đến một hạn mức cho mỗi người ở mỗi ngân hàng, không phải toàn bộ số tiền. Gửi khoản lớn nên chọn ngân hàng kỹ.</div>`),
+P('Ngân hàng giữ lại 10% mỗi khoản gửi, người dân không giữ tiền mặt. 100 triệu gửi ban đầu có thể tạo ra tổng cộng tối đa bao nhiêu tiền gửi?',['110 triệu','190 triệu','1 tỷ','10 tỷ'],2,'Mỗi vòng 90% được cho vay và gửi lại. Cộng dồn tối đa gấp 10 lần: 1 tỷ đồng.'),
+Q('Khi người dân giữ nhiều tiền mặt trong nhà hơn, khả năng “nhân tiền” của ngân hàng sẽ:',['Tăng','Giảm','Không đổi','Mất hẳn'],1,'Tiền nằm trong tủ không quay lại ngân hàng để cho vay tiếp, nên vòng nhân tiền ngắn lại.'),
+K('Ngân hàng lời nhờ cho vay lãi cao hơn lãi trả người gửi.','Cho vay và gửi lại nhiều vòng làm tiền gửi nhân lên.','Bảo hiểm tiền gửi chỉ trả đến một hạn mức.')]},
+{t:'Lãi suất lên xuống ảnh hưởng gì đến bạn?',s:'Từ Ngân hàng Nhà nước tới túi tiền của bạn',steps:[
+R('NHNN điều chỉnh “giá của tiền”',`<p>Lãi suất là giá của việc vay tiền. Ngân hàng Nhà nước (NHNN) không cho bạn vay trực tiếp, nhưng điều chỉnh lãi suất cho các ngân hàng vay và bơm thêm hoặc rút bớt tiền. Từ đó lãi vay, lãi gửi ở ngân hàng bạn dùng cũng đổi theo.</p><ul><li><b>Kinh tế khó khăn</b>: hạ lãi suất để người dân, doanh nghiệp vay tiêu dùng, làm ăn.</li><li><b>Giá cả tăng nóng</b>: tăng lãi suất để hãm bớt.</li></ul>`),
+F('trans','Lãi suất lan tới túi tiền của bạn',`<p>Một quyết định của NHNN đi qua nhiều bước rồi mới tới giá cả và việc làm. Đổi hướng để so sánh.</p>`),
+D('Vì sao phải chờ lâu mới thấy tác dụng?',`<p>Từ lúc NHNN đổi lãi suất tới lúc giá cả, việc làm thay đổi thường mất từ nửa năm đến hơn một năm. Vì vậy NHNN phải đoán trước tình hình chứ không chờ nước đến chân.</p><div class="box">Lãi suất bên Mỹ cũng ảnh hưởng tới mình: Mỹ tăng lãi mạnh mà ta giữ nguyên thì nhiều người muốn giữ đô la hơn, tiền đồng dễ bị mất giá.</div>`),
+P('Bạn đang vay mua nhà với lãi suất thả nổi. NHNN liên tục tăng lãi suất. Điều gì dễ xảy ra?',['Tiền trả góp hằng tháng giảm','Tiền trả góp hằng tháng tăng sau một thời gian','Không thay đổi gì','Ngân hàng xóa nợ'],1,'Lãi thả nổi được điều chỉnh theo thị trường, thường vài tháng một lần, nên tiền trả hằng tháng tăng.'),
+Q('Giá cả đang tăng quá nhanh. NHNN thường làm gì?',['Hạ lãi suất để người dân vay nhiều hơn','Tăng lãi suất, rút bớt tiền để hãm chi tiêu','In thêm tiền','Không làm gì'],1,'Vay đắt hơn thì người ta bớt vay, bớt mua sắm, giá cả dịu lại.'),
+K('Hạ lãi suất để kích thích; tăng lãi suất để hãm giá cả.','Tác dụng đến chậm, khoảng 6 đến 18 tháng.','Vay lãi thả nổi thì tiền trả góp đổi theo lãi suất.')]},
+{t:'Nhà nước chi tiền làm đường để làm gì?',s:'Thuế, chi tiêu và sức lan tỏa',steps:[
+R('Thu thuế và chi tiêu',`<p>Nhà nước thu thuế rồi chi cho đường sá, trường học, bệnh viện, lương công chức.</p><p>Khi kinh tế khó khăn, nhà nước có thể <b>chi nhiều hơn hoặc giảm thuế</b> để có thêm tiền chạy trong dân. Khi kinh tế quá nóng thì làm ngược lại.</p>`),
+F('fiscal','Một đồng chi ra lan tỏa bao xa',`<p>Một đồng ban đầu đi qua nhiều tay, tạo ra nhiều đồng thu nhập. Thử thay đổi mức người ta tiêu và mức mua hàng ngoại.</p>`),
+D('Không phải lúc nào cũng hiệu quả',`<ul><li>Người ta để dành bớt hoặc mua hàng nhập khẩu thì tiền “rò” ra ngoài, lan tỏa ít đi.</li><li>Nhà nước vay quá nhiều làm lãi suất tăng, doanh nghiệp tư nhân khó vay hơn.</li><li>Dự án chậm giải ngân thì tiền tới khi kinh tế đã hồi phục, không còn đúng lúc.</li></ul><div class="box">Nợ công giống nợ gia đình: vay để đầu tư sinh lời, như làm đường cao tốc giúp buôn bán thuận lợi, thì tốt. Vay để tiêu xài thì để lại gánh nặng cho con cháu.</div>`),
+P('Ai nhận được 10 đồng cũng tiêu 8 đồng, để dành 2 đồng. Nhà nước chi 100 đồng thì tổng thu nhập cả nước tăng tối đa khoảng bao nhiêu?',['100','180','500','800'],2,'100 + 80 + 64 + 51 + … cộng dồn lại tối đa khoảng 500, gấp 5 lần ban đầu.'),
+Q('Vì sao giảm thuế 100 đồng thường lan tỏa ít hơn nhà nước trực tiếp chi 100 đồng?',['Vì thuế không liên quan tới chi tiêu','Vì người được giảm thuế để dành một phần ngay từ đầu','Vì giảm thuế làm lãi suất tăng','Vì nhà nước không thu thuế'],1,'Nhà nước chi 100 thì cả 100 đi vào nền kinh tế ngay. Giảm thuế 100 thì người dân chỉ tiêu, ví dụ, 80, còn 20 để dành.'),
+K('Nhà nước chi thêm hoặc giảm thuế khi kinh tế khó khăn.','Một đồng chi ra lan tỏa qua nhiều tay.','Vay nợ để đầu tư sinh lời thì tốt, vay để tiêu xài thì nặng gánh.')]}
+]},
+{n:'Kinh tế đất nước và thế giới',d:'GDP, lúc thịnh lúc suy, và đồng đô la.',L:[
+{t:'GDP và chuyện kinh tế lúc thịnh lúc suy',s:'Đọc hiểu tin kinh tế trên báo',steps:[
+R('GDP là gì?',`<p>GDP là tổng giá trị mọi hàng hóa, dịch vụ làm ra trong nước trong một năm: từ hạt gạo, chiếc điện thoại, đến tô phở, buổi cắt tóc.</p><p>Báo viết “GDP tăng 7%” nghĩa là cả nước làm ra nhiều hơn năm trước khoảng 7%, đã trừ phần tăng giá.</p><div class="box">GDP chia cho số dân gọi là <b>GDP bình quân đầu người</b>, một thước đo thô về mức giàu. Nhưng GDP không đo được hạnh phúc, môi trường, hay khoảng cách giàu nghèo.</div>`),
+F('adas','Nền kinh tế gặp cú sốc',`<p>Thử các tình huống bên dưới. Đường xanh lá đứng thẳng là mức hàng hóa nền kinh tế làm ra khi mọi thứ bình thường.</p>`),
+D('Hai kiểu cú sốc',`<ul><li><b>Người dân bớt mua sắm</b> (mất niềm tin, dịch bệnh): hàng ế, giá giảm, thất nghiệp tăng. Cách chữa khá rõ: hạ lãi suất, nhà nước chi tiêu thêm.</li><li><b>Chi phí sản xuất tăng vọt</b> (giá xăng dầu thế giới tăng): vừa đắt đỏ vừa ế ẩm cùng lúc, gọi là <b>đình lạm</b>. Đây là ca khó nhất: kích cầu thì giá càng tăng, thắt chặt thì càng ế.</li></ul>`),
+P('Giá xăng dầu thế giới tăng vọt. Với Việt Nam, trước mắt điều gì dễ xảy ra?',['Giá giảm, hàng làm ra nhiều hơn','Giá tăng, hàng làm ra nhiều hơn','Giá tăng, hàng làm ra ít đi','Không có gì thay đổi'],2,'Xăng dầu là chi phí của gần như mọi ngành, từ chở hàng tới chạy máy. Chi phí tăng thì giá tăng mà sản xuất chậm lại.'),
+Q('Thợ in báo mất việc vì người ta chuyển sang đọc tin trên điện thoại. Đây là kiểu thất nghiệp nào?',['Do kinh tế suy thoái','Do nghề cũ không còn được cần (thất nghiệp cơ cấu)','Tạm thời trong lúc chuyển việc','Không phải thất nghiệp'],1,'Nghề không còn được cần nữa, người lao động phải học kỹ năng mới. Loại này không giải quyết được bằng cách bơm tiền kích cầu.'),
+K('GDP là tổng giá trị hàng hóa, dịch vụ làm ra trong nước.','Dân bớt mua sắm gây suy thoái, giá giảm.','Chi phí tăng vọt gây đình lạm: vừa đắt đỏ vừa ế ẩm.')]},
+{t:'Đô la tăng giá thì ai vui, ai buồn?',s:'Tỷ giá và hàng xuất nhập khẩu',steps:[
+R('Tỷ giá là giá của đồng đô la',`<p>Tỷ giá cho biết 1 đô la Mỹ đổi được bao nhiêu đồng. Từ 25.000 lên 26.000 nghĩa là đô la đắt lên, tiền đồng yếu đi.</p><p>Tỷ giá lên xuống theo lượng đô la vào và ra:</p><ul><li><b>Đô la chảy vào:</b> bán hàng ra nước ngoài, kiều hối, khách du lịch, doanh nghiệp nước ngoài đầu tư.</li><li><b>Đô la chảy ra:</b> mua hàng nhập khẩu, trả nợ nước ngoài, người dân tích trữ đô la.</li></ul>`),
+F('fx','Ai được, ai mất khi tỷ giá thay đổi',`<p>Mốc so sánh giả định là 25.000đ. Kéo thanh trượt sang trái hoặc phải.</p>`),
+D('Tiền yếu không hẳn là tốt',`<p>Tiền đồng yếu giúp hàng xuất khẩu rẻ hơn ở nước ngoài, dễ bán. Nhưng Việt Nam nhập nhiều linh kiện, xăng dầu, máy móc: những thứ này đắt lên, kéo giá cả trong nước tăng theo. Doanh nghiệp vay đô la cũng khốn đốn.</p><div class="box">Vì vậy NHNN thường giữ tỷ giá biến động từ từ, tránh tăng giảm đột ngột làm người dân và doanh nghiệp trở tay không kịp.</div>`),
+P('Tiền đồng mất giá 5% so với đô la. Ai được lợi nhiều nhất?',['Người nhập khẩu ô tô','Doanh nghiệp bán tôm sang Mỹ','Công ty đang nợ nhiều đô la','Du học sinh đóng học phí bằng đô la'],1,'Mỗi đô la bán tôm thu về đổi được nhiều tiền đồng hơn. Ba người còn lại đều phải mua đô la nên bị thiệt.'),
+Q('Dịp Tết, kiều hối gửi về Việt Nam tăng mạnh. Trước mắt, giá đô la có xu hướng:',['Tăng','Giảm, vì có nhiều đô la được đem đi đổi','Không liên quan','Đứng yên tuyệt đối'],1,'Người nhận đổi đô la ra tiền đồng để chi Tết. Đô la nhiều lên trên thị trường nên giá có xu hướng giảm.'),
+K('Tỷ giá lên xuống theo lượng đô la vào và ra.','Đô la đắt: lợi cho người bán hàng ra nước ngoài và nhận kiều hối.','Đô la đắt: thiệt cho người mua hàng nhập và người nợ đô la.')]}
+]}
+];
+const ALL=[];C.forEach((c,ci)=>c.L.forEach(L=>{L.ci=ci;L.id=ALL.length;ALL.push(L)}));
+
+const G=[['Chi phí cơ hội','Thứ tốt nhất bạn bỏ lỡ khi chọn một việc. Ví dụ: nghỉ làm đi chơi thì mất tiền công hôm đó.',0],['Chi phí chìm','Tiền đã chi và không lấy lại được. Đừng vì tiếc nó mà quyết định sai tiếp.',0],['Khan hiếm','Thứ mình muốn thì nhiều, còn tiền, thời gian, tài nguyên thì có hạn.',0],['Cái thêm vào','Thứ thêm vào thường kém hấp dẫn hơn thứ trước, như ly cà phê thứ hai so với ly đầu.',1],['Lợi thế so sánh','Việc mà khi làm nó bạn bỏ lỡ ít nhất. Nên tập trung làm việc đó rồi trao đổi.',2],['Chuyên môn hóa','Mỗi người, mỗi nước tập trung làm một việc rồi mua bán với nhau.',2],['Cầu','Phía người mua: giá càng rẻ, người ta mua càng nhiều.',3],['Cung','Phía người bán: giá càng cao, người ta càng muốn bán.',3],['Giá cân bằng','Mức giá mà lượng muốn mua vừa khớp lượng muốn bán.',3],['Hàng thay thế','Hai thứ dùng thay nhau được, như thịt heo và thịt gà.',3],['Bong bóng giá','Giá bị đẩy quá cao vì người ta mua để chờ bán lại, rồi rơi mạnh khi niềm tin đảo chiều.',3],['Hàng thiết yếu','Thứ tăng giá vẫn phải mua, như xăng, điện, gạo, thuốc.',4],['Độ co giãn','Người mua phản ứng mạnh hay yếu khi giá thay đổi.',4],['Được mùa mất giá','Sản lượng tăng mạnh làm giá giảm sâu, nông dân thu về ít hơn.',4],['Thuế gián thu','Thuế nằm trong giá hàng như VAT, thuế xăng; người mua thường gánh qua giá bán.',5],['Giá trần','Mức giá cao nhất được phép bán. Đặt thấp quá dễ gây thiếu hàng.',5],['Thông tin lệch','Một bên biết nhiều hơn bên kia, như người bán đồ cũ biết rõ món đồ hơn người mua.',6],['Rủi ro đạo đức','Có người gánh rủi ro thay rồi thì bớt cẩn thận, như có bảo hiểm thì chạy ẩu.',6],['Ngoại ứng','Cái hại hoặc cái lợi rơi vào người ngoài cuộc, như khói xe, tiếng karaoke.',6],['Chi phí cố định','Chi phí phải trả dù bán hay không: tiền thuê mặt bằng, tiền mua máy.',7],['Chi phí theo số lượng','Chi phí tăng theo số hàng làm ra: nguyên liệu, điện, tiền công.',7],['Lời thật','Tiền lời sau khi trừ cả những gì mình bỏ lỡ, như lương đi làm thuê và lãi tiết kiệm.',7],['Độc quyền','Chỉ có một người bán, khách không có chỗ khác để mua.',8],['Bán giá khác nhau','Bán cùng một thứ với giá khác nhau cho từng nhóm khách: vé học sinh, giờ thấp điểm.',8],['Thế lưỡng nan','Ai cũng chọn điều có lợi cho mình nên tất cả cùng thiệt (song đề tù nhân).',9],['Ăn miếng trả miếng','Tử tế trước, ai chơi xấu thì đáp lại, rồi bỏ qua khi họ tử tế trở lại.',9],['Lạm phát','Giá cả nói chung tăng lên, đồng tiền mua được ít hơn.',10],['CPI','Chỉ số giá tiêu dùng: đo giá một giỏ hàng người dân hay mua.',10],['Lương thực tế','Lương tính theo lượng hàng mua được, sau khi trừ phần giá cả tăng.',10],['Lãi suất thực','Lãi ngân hàng trừ đi mức tăng giá: phần sức mua bạn thật sự có thêm.',11],['Lãi kép','Tiền lãi được cộng vào gốc rồi tiếp tục sinh lãi.',12],['Mẹo 72','Lấy 72 chia lãi suất để biết bao nhiêu năm thì tiền gấp đôi.',12],['Lãi phẳng','Lãi tính trên số tiền vay ban đầu suốt cả kỳ; lãi thật gần gấp đôi con số ghi.',12],['Dự trữ ngân hàng','Phần tiền gửi ngân hàng giữ lại, không cho vay, để khách rút.',13],['Bảo hiểm tiền gửi','Bảo đảm trả lại tiền gửi đến một hạn mức nếu ngân hàng đổ vỡ.',13],['Lãi suất điều hành','Lãi suất do NHNN đặt ra, làm “kim chỉ nam” cho lãi vay và lãi gửi.',14],['Lãi suất thả nổi','Lãi vay thay đổi theo thị trường, thường vài tháng điều chỉnh một lần.',14],['Sức lan tỏa chi tiêu','Một đồng nhà nước chi ra tạo thêm bao nhiêu đồng thu nhập cho cả nước.',15],['Nợ công','Tiền nhà nước đi vay, trong nước và nước ngoài.',15],['GDP','Tổng giá trị hàng hóa, dịch vụ làm ra trong nước trong một năm.',16],['Đình lạm','Vừa đắt đỏ vừa ế ẩm, thất nghiệp cùng lúc.',16],['Thất nghiệp cơ cấu','Mất việc vì nghề cũ không còn được cần, phải học kỹ năng mới.',16],['Tỷ giá','Một đô la đổi được bao nhiêu đồng Việt Nam.',17],['Kiều hối','Tiền người Việt ở nước ngoài gửi về cho gia đình.',17]];
+
+/* ---------- state ---------- */
+const KEY='kinhte-botui-v2';
+let S={done:{},known:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S.done=o.done||{};S.known=o.known||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isQ=s=>s.k==='Q'||s.k==='P';
+
+/* ---------- home ---------- */
+function renderHome(){
+ const n=Object.keys(S.done).length,T=ALL.length,pc=n/T;
+ $('#pill').textContent=`${n}/${T} bài`;
+ const r=24,c=2*Math.PI*r;
+ $('#ring').innerHTML=`<circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="7"/><circle cx="30" cy="30" r="${r}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*pc} ${c}" transform="rotate(-90 30 30)"/><text x="30" y="35" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${Math.round(pc*100)}%</text>`;
+ $('#hstat').innerHTML=`<b>${n} / ${T} bài đã học</b>${n===T?'Bạn đã hoàn thành cả khóa. Ôn lại bằng thẻ và bài kiểm tra.':n?'Tiếp tục đều đặn mỗi ngày một bài.':'Mỗi bài chỉ mất khoảng 5 phút.'}`;
+ const nx=ALL.find(L=>!S.done[L.id])||ALL[0];
+ $('#cta').innerHTML=`<div>${n?'Học tiếp':'Bắt đầu học'}<span>Bài ${nx.id+1} · ${nx.t}</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+ $('#cta').dataset.id=nx.id;
+ $('#chapters').innerHTML=C.map((ch,ci)=>{const dn=ch.L.filter(L=>S.done[L.id]).length;return`<section class="ch"><div class="chh"><div class="chn">${ci+1}</div><div style="flex:1"><h2>${ch.n}</h2><p>${ch.d}</p><div class="chbar"><i style="width:${dn/ch.L.length*100}%"></i></div></div></div>${ch.L.map(L=>{const d=S.done[L.id],w=L.steps.some(s=>s.k==='F');return`<button class="lc${d?' done':''}" data-id="${L.id}"><span class="bd">${d?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':L.id+1}</span><span><b>${L.t}</b><small>${L.s} · ${L.steps.length} bước${w?' · có tương tác':''}${d?` · đúng ${d.s}/${d.t}`:''}</small></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>`}).join('')}</section>`}).join('');
+}
+
+/* ---------- lesson player ---------- */
+let cur=null;
+const body=$('#lsBody'),nextB=$('#lsNext'),prevB=$('#lsPrev');
+function openLesson(id){cur={L:ALL[id],i:0,ans:{}};$('#lesson').hidden=false;document.body.classList.add('lock');showStep()}
+function closeLesson(){$('#lesson').hidden=true;document.body.classList.remove('lock');cur=null;renderHome()}
+function showStep(){
+ const L=cur.L,n=L.steps.length;
+ $('#segs').innerHTML=L.steps.map((_,i)=>`<i class="${i<=cur.i?'f':''}"></i>`).join('');
+ if(cur.i>=n)return showDone();
+ const st=L.steps[cur.i];$('#lsN').textContent=`${cur.i+1}/${n}`;
+ let h=`<p class="lst">Bài ${L.id+1} · ${L.t}</p><div class="st"><span class="tag t${st.k}">${TAG[st.k]}</span>`;
+ if(isQ(st))h+=`<h3>${st.q}</h3><div class="opts" id="opts">${st.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ol">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div><div class="fb" id="fb" hidden></div>`;
+ else if(st.k==='K')h+=`<h3>Điều cần nhớ</h3><ul class="keys">${st.items.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;
+ else h+=`<h3>${st.h}</h3><div class="tx">${st.b}</div>${st.k==='F'?'<div class="wg" id="wg"></div>':''}`;
+ body.innerHTML=h+'</div>';$('#lsB').scrollTop=0;
+ if(st.k==='F'){try{W[st.w]($('#wg'))}catch(e){$('#wg').textContent='Không tải được mô hình tương tác.'}}
+ prevB.disabled=cur.i===0;
+ nextB.textContent=cur.i===n-1?'Hoàn thành':isQ(st)?'Chọn một đáp án':'Tiếp tục';
+ nextB.disabled=isQ(st)&&cur.ans[cur.i]==null;
+ if(isQ(st)&&cur.ans[cur.i]!=null)markAns(st,cur.ans[cur.i]);
+}
+function markAns(st,i){
+ const ok=i===st.a;
+ $$('#opts .opt').forEach((b,j)=>{if(j===st.a)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+ $('#opts').classList.add('lockd');
+ const fb=$('#fb');fb.hidden=false;fb.innerHTML=`<b class="${ok?'good':'bad'}">${ok?'Chính xác.':'Chưa đúng. Đáp án là '+'ABCD'[st.a]+'.'}</b>${st.e}`;
+ nextB.disabled=false;nextB.textContent=cur.i===cur.L.steps.length-1?'Hoàn thành':'Tiếp tục';
+}
+function showDone(){
+ const L=cur.L,qs=L.steps.map((s,i)=>[s,i]).filter(([s])=>isQ(s)),ok=qs.filter(([s,i])=>cur.ans[i]===s.a).length;
+ S.done[L.id]={s:ok,t:qs.length};save();
+ const nx=ALL[L.id+1];
+ $('#lsN').textContent='Xong';
+ body.innerHTML=`<div class="dn"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="var(--tint)"/><circle cx="48" cy="48" r="32" fill="var(--sky)"/><path d="m34 49 10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Hoàn thành bài ${L.id+1}</h3><p>Bạn trả lời đúng <b>${ok}/${qs.length}</b> câu ngay lần đầu. ${ok===qs.length?'Rất chắc kiến thức.':'Hãy xem lại phần “Điều cần nhớ” hoặc ôn bằng thẻ.'}</p><div class="dnb">${nx?`<button class="btn" data-go="${nx.id}">Bài tiếp: ${nx.t}</button>`:''}<button class="btn ghost" data-home="1">Về danh sách bài</button></div></div>`;
+ prevB.disabled=false;nextB.textContent='Đóng';nextB.disabled=false;
+}
+nextB.onclick=()=>{if(!cur)return;if(cur.i>=cur.L.steps.length)return closeLesson();cur.i++;showStep()};
+prevB.onclick=()=>{if(cur&&cur.i>0){cur.i=Math.min(cur.i-1,cur.L.steps.length-1);showStep()}};
+$('#lsX').onclick=closeLesson;
+body.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');
+ if(o&&cur&&cur.i<cur.L.steps.length){const st=cur.L.steps[cur.i];if(!isQ(st)||cur.ans[cur.i]!=null)return;cur.ans[cur.i]=+o.dataset.i;markAns(st,+o.dataset.i)}
+ const g=e.target.closest('[data-go]');if(g)openLesson(+g.dataset.go);
+ if(e.target.closest('[data-home]'))closeLesson();
+});
+document.addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')closeLesson();if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'&&!nextB.disabled)nextB.click();if(e.key==='ArrowLeft'&&!prevB.disabled)prevB.click()});
+$('#cta').onclick=e=>openLesson(+e.currentTarget.dataset.id);
+$('#chapters').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openLesson(+b.dataset.id)};
+
+/* ---------- tabs ---------- */
+const views=['home','cards','quiz','terms'];
+function go(v){views.forEach(x=>$('#v-'+x).hidden=x!==v);$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));window.scrollTo(0,0);if(v==='cards')renderCard();if(v==='quiz'&&!QZ.list)renderQuizStart();if(v==='terms')renderTerms()}
+$('.tabs').onclick=e=>{const t=e.target.closest('.tab');if(t)go(t.dataset.v)};
+
+/* ---------- flashcards ---------- */
+let deck=[],di=0,flip=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function buildDeck(){deck=shuffle(G.map((g,i)=>i).filter(i=>!S.known[i]));di=0}
+function renderCard(){
+ if(!deck.length||di>=deck.length)buildDeck();
+ const k=Object.keys(S.known).length;$('#kmeter').style.width=k/G.length*100+'%';$('#kcount').textContent=`Đã nhớ ${k}/${G.length} thuật ngữ`;
+ const f=$('#flash');flip=false;f.classList.remove('back');
+ if(!deck.length){f.innerHTML='<small>Tuyệt vời</small><strong>Bạn đã nhớ hết thẻ</strong><p>Nhấn “Ôn lại từ đầu” để luyện tiếp.</p>';$('#kno').disabled=$('#kyes').disabled=true;return}
+ $('#kno').disabled=$('#kyes').disabled=false;
+ const g=G[deck[di]];f.innerHTML=`<small>Chương ${ALL[g[2]].ci+1} · chạm để lật</small><strong>${g[0]}</strong>`;
+}
+$('#flash').onclick=()=>{if(!deck.length)return;const g=G[deck[di]],f=$('#flash');flip=!flip;f.classList.toggle('back',flip);f.innerHTML=flip?`<small>Bài ${g[2]+1} · ${ALL[g[2]].t}</small><strong>${g[0]}</strong><p>${g[1]}</p>`:`<small>Chương ${ALL[g[2]].ci+1} · chạm để lật</small><strong>${g[0]}</strong>`};
+$('#kyes').onclick=()=>{S.known[deck[di]]=1;save();deck.splice(di,1);renderCard()};
+$('#kno').onclick=()=>{const x=deck.splice(di,1)[0];deck.push(x);renderCard()};
+$('#kreset').onclick=()=>{S.known={};save();buildDeck();renderCard()};
+
+/* ---------- quiz ---------- */
+const QZ={scope:-1,list:null,i:0,ok:0,ans:null};
+const POOL=[];ALL.forEach(L=>L.steps.forEach(s=>{if(isQ(s))POOL.push({...s,li:L.id,ci:L.ci})}));
+function renderQuizStart(){
+ QZ.list=null;
+ $('#qscope').innerHTML=[['Tất cả',-1]].concat(C.map((c,i)=>['Chương '+(i+1),i])).map(([n,v])=>`<button class="chip${QZ.scope===v?' on':''}" data-s="${v}">${n}</button>`).join('');
+ const n=POOL.filter(q=>QZ.scope<0||q.ci===QZ.scope).length;
+ $('#qbox').innerHTML=`<div class="qcard"><span class="tag tQ">${QZ.scope<0?'Toàn khóa':C[QZ.scope].n}</span><h3>${Math.min(10,n)} câu hỏi ngẫu nhiên từ ${n} câu</h3><p class="note">Câu hỏi giống trong bài học, xáo trộn thứ tự. Mỗi câu có giải thích ngay sau khi chọn.</p><button class="btn" id="qgo" style="width:100%;margin-top:12px">Bắt đầu</button></div>`;
+}
+function renderQ(){
+ const q=QZ.list[QZ.i];
+ $('#qbox').innerHTML=`<div class="qcard"><div class="rl"><span class="tag tQ">Câu ${QZ.i+1}/${QZ.list.length}</span><span class="note" style="margin:0">Bài ${q.li+1}</span></div><h3>${q.q}</h3><div class="opts" id="qopts">${q.o.map((o,i)=>`<button class="opt" data-q="${i}"><span class="ol">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div><div class="fb" id="qfb" hidden></div><button class="btn" id="qnext" style="width:100%;margin-top:12px" hidden>${QZ.i===QZ.list.length-1?'Xem kết quả':'Câu tiếp theo'}</button></div>`;
+}
+function renderQEnd(){
+ const n=QZ.list.length,pc=QZ.ok/n;
+ $('#qbox').innerHTML=`<div class="qcard dn"><h3>${QZ.ok}/${n} câu đúng</h3><p>${pc>=.8?'Kiến thức rất vững.':pc>=.5?'Khá tốt. Xem lại các bài có câu sai.':'Nên học lại các bài liên quan trước khi kiểm tra tiếp.'}</p><div class="dnb"><button class="btn" id="qagain">Làm bài mới</button><button class="btn ghost" id="qscope2">Đổi phạm vi</button></div></div>`;
+}
+$('#qscope').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;QZ.scope=+b.dataset.s;renderQuizStart()};
+$('#qbox').onclick=e=>{
+ const t=e.target;
+ if(t.closest('#qgo')||t.closest('#qagain')){QZ.list=shuffle(POOL.filter(q=>QZ.scope<0||q.ci===QZ.scope)).slice(0,10);QZ.i=0;QZ.ok=0;QZ.ans=null;renderQ();return}
+ if(t.closest('#qscope2')){renderQuizStart();return}
+ const o=t.closest('[data-q]');
+ if(o&&QZ.ans==null){const q=QZ.list[QZ.i],i=+o.dataset.q;QZ.ans=i;if(i===q.a)QZ.ok++;
+  $$('#qopts .opt').forEach((b,j)=>{if(j===q.a)b.classList.add('ok');else if(j===i)b.classList.add('no')});$('#qopts').classList.add('lockd');
+  const fb=$('#qfb');fb.hidden=false;fb.innerHTML=`<b class="${i===q.a?'good':'bad'}">${i===q.a?'Chính xác.':'Chưa đúng. Đáp án là '+'ABCD'[q.a]+'.'}</b>${q.e}`;$('#qnext').hidden=false;return}
+ if(t.closest('#qnext')){QZ.i++;QZ.ans=null;if(QZ.i>=QZ.list.length)renderQEnd();else renderQ();window.scrollTo(0,0)}
+};
+
+/* ---------- terms ---------- */
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
+function renderTerms(){
+ const q=norm($('#tsearch').value.trim()),L=G.map((g,i)=>[g,i]).filter(([g])=>!q||norm(g[0]+' '+g[1]).includes(q)).sort((a,b)=>a[0][0].localeCompare(b[0][0],'vi'));
+ $('#tcount').textContent=`${G.length} thuật ngữ quan trọng, mỗi thuật ngữ gắn với bài học giải thích nó.`;
+ $('#tlist').innerHTML=L.length?L.map(([g])=>`<div class="term"><b>${g[0]}</b><p>${g[1]}</p><button data-id="${g[2]}">Học bài ${g[2]+1}: ${ALL[g[2]].t} →</button></div>`).join(''):'<p class="empty">Không tìm thấy thuật ngữ phù hợp.</p>';
+}
+$('#tsearch').oninput=renderTerms;
+$('#tlist').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openLesson(+b.dataset.id)};
+
+renderHome();
+
+/* ---------- installable app ---------- */
+let deferred=null;
+const instB=$('#inst');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;instB.hidden=false});
+instB.onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;instB.hidden=true};
+window.addEventListener('appinstalled',()=>{instB.hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
